@@ -71,7 +71,7 @@ MAPA_IMAGENES = {
     "artemisa_2": "IMG_7032.jpeg",
 
     # Miaushield (1)
-    "miau_1": "IMG_7001.jpeg",
+    "miau_1": "IMG_7002.jpeg",
 
     # Arcana (4)
     "arcana_1": "IMG_6990.jpeg",
