@@ -19,7 +19,6 @@
   --pink: #FF4081;
   --yellow: #FFCA28;
   --peach: #FFD0B5;
-  --blue-soft: #DCEEFF;
   --text-on-accent: #2D0A12;
   --border-thick: 3px solid var(--ink);
   --shadow-solid: 6px 6px 0 var(--ink);
@@ -39,7 +38,6 @@
     --pink: #E85786;
     --yellow: #E6A64C;
     --peach: #3D1624;
-    --blue-soft: #253247;
     --text-on-accent: #1A0A12;
     --border-thick: 3px solid var(--ink);
     --shadow-solid: 6px 6px 0 var(--pink);
@@ -55,7 +53,6 @@
   --pink: #E85786;
   --yellow: #E6A64C;
   --peach: #3D1624;
-  --blue-soft: #253247;
   --text-on-accent: #1A0A12;
   --border-thick: 3px solid var(--ink);
   --shadow-solid: 6px 6px 0 var(--pink);
@@ -78,7 +75,6 @@ body{
   transition:background-color .3s,color .3s;
 }
 
-/* Blobs de fondo */
 body::before, body::after{
   content:""; position:fixed; z-index:-1; border-radius:50%;
   filter:blur(85px); opacity:.16; pointer-events:none;
@@ -99,7 +95,7 @@ img{max-width:100%}
 .skip{position:absolute;left:-9999px;top:0;background:var(--coral);color:var(--text-on-accent);padding:12px 20px;border-radius:0 0 12px 0;font-weight:800;z-index:100}
 .skip:focus{left:0}
 
-/* ---------- Navbar ---------- */
+/* Navbar */
 nav.top{
   position:fixed;top:18px;left:50%;transform:translateX(-50%);
   width:calc(100% - 36px);max-width:920px;z-index:40;
@@ -115,7 +111,7 @@ nav.top a:hover{background:var(--yellow);border:2px solid var(--ink);color:var(-
 .tgl{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:var(--yellow);color:var(--text-on-accent);display:grid;place-items:center;font-size:17px;transition:transform .2s}
 .tgl:hover{transform:rotate(15deg) scale(1.08);background:var(--coral)}
 
-/* ---------- Hero ---------- */
+/* Hero */
 .hero{padding:150px 0 75px;position:relative}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
 .avail{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;padding:8px 18px;border-radius:999px;background:var(--yellow);border:2px solid var(--ink);font-size:14px;font-weight:900;color:var(--text-on-accent);text-transform:uppercase;box-shadow:3px 3px 0 var(--ink)}
@@ -129,7 +125,6 @@ h1 .script{text-transform:none;color:var(--coral);font-size:clamp(48px,7.2vw,86p
 .btn:hover{transform:translate(4px,4px);box-shadow:var(--shadow-hover)}
 .btn.primary{background:var(--coral);color:var(--text-on-accent)}
 .btn.secondary{background:var(--pink);color:var(--text-on-accent)}
-.btn.yellow{background:var(--yellow);color:var(--text-on-accent)}
 .btn.outline{background:var(--bg);color:var(--ink)}
 
 .hero-right{display:flex;flex-direction:column;align-items:center;gap:18px}
@@ -145,7 +140,7 @@ h1 .script{text-transform:none;color:var(--coral);font-size:clamp(48px,7.2vw,86p
 .sticker:nth-child(2){background:var(--yellow);transform:rotate(2deg)}
 .sticker:nth-child(3){background:var(--peach);transform:rotate(-1deg)}
 
-/* ---------- Sections ---------- */
+/* Sections */
 section{padding:72px 0;border-top:3px solid var(--ink);position:relative}
 h2{font-size:clamp(30px,4.8vw,46px);margin-bottom:12px;text-transform:uppercase;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 h2 .script{text-transform:none;color:var(--coral);font-size:clamp(38px,5.6vw,56px)}
@@ -170,7 +165,7 @@ h2 .script{text-transform:none;color:var(--coral);font-size:clamp(38px,5.6vw,56p
 .skill-card h4::before{content:"✦";color:var(--coral);font-size:22px}
 .skill-card p{font-size:16px;font-weight:500;margin:0;color:var(--mute)}
 
-/* ---------- Filtros de Proyectos ---------- */
+/* Filtros de Proyectos */
 .filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
 .filter-btn{border:3px solid var(--ink);background:var(--surface);padding:10px 20px;border-radius:999px;font-weight:800;font-size:14.5px;transition:all .2s;color:var(--ink);box-shadow:3px 3px 0 var(--ink);text-transform:uppercase}
 .filter-btn[aria-pressed="true"]{background:var(--coral);color:var(--text-on-accent);transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
@@ -193,7 +188,7 @@ h2 .script{text-transform:none;color:var(--coral);font-size:clamp(38px,5.6vw,56p
 .open-btn{padding:9px 18px;border-radius:999px;border:2px solid var(--ink);background:var(--coral);color:var(--text-on-accent);font-weight:900;font-size:13.5px;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink);transition:all .15s}
 .open-btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 
-/* ---------- Modal / Case Study Drawer ---------- */
+/* Modal / Case Study */
 dialog.case-modal{
   border:0;padding:0;background:transparent;
   max-width:min(95vw,980px);width:100%;max-height:92vh;overflow:visible;
@@ -220,15 +215,16 @@ dialog.case-modal::backdrop{background:rgba(26,10,18,.88);backdrop-filter:blur(8
   background:var(--yellow);color:var(--text-on-accent);font:700 21px/1.4 "Bricolage Grotesque",sans-serif;
   box-shadow:4px 4px 0 var(--ink);
 }
-.case-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:22px 0}
+.case-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:22px 0}
 .case-gallery figure{margin:0}
 .case-gallery .frame{
   aspect-ratio:var(--ar,16/10);border:3px solid var(--ink);border-radius:var(--radius-sm);
-  overflow:hidden;background:var(--peach);box-shadow:4px 4px 0 var(--ink);
+  overflow:hidden;background:var(--surface);box-shadow:4px 4px 0 var(--ink);
   position:relative;cursor:zoom-in;display:grid;place-items:center;
 }
 .case-gallery .frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
-.case-gallery .frame:hover img{transform:scale(1.04)}
+.case-gallery .frame.contain img{object-fit:contain;background:var(--surface)}
+.case-gallery .frame:hover img{transform:scale(1.03)}
 .case-gallery figcaption{font-size:13px;font-weight:800;text-transform:uppercase;margin-top:8px;text-align:center;color:var(--mute)}
 
 /* Paleta interactiva A Blue Moon */
@@ -269,7 +265,7 @@ dialog.case-modal::backdrop{background:rgba(26,10,18,.88);backdrop-filter:blur(8
 footer{padding:34px 0;color:var(--text-on-accent);font-size:14.5px;border-top:3px solid var(--ink);background:var(--yellow)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:900;text-transform:uppercase}
 
-/* Lightbox simple para zoom */
+/* Lightbox */
 dialog#lb{border:0;padding:0;background:transparent;max-width:min(94vw,1100px);width:100%;overflow:visible}
 dialog#lb::backdrop{background:rgba(26,10,18,.92);backdrop-filter:blur(8px)}
 .lb{background:var(--bg);border:4px solid var(--ink);border-radius:var(--radius-lg);padding:18px;text-align:center;box-shadow:8px 8px 0 var(--coral)}
@@ -304,7 +300,6 @@ dialog#lb::backdrop{background:rgba(26,10,18,.92);backdrop-filter:blur(8px)}
 
 <main id="main">
 
-<!-- ================= HERO ================= -->
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
@@ -330,7 +325,6 @@ dialog#lb::backdrop{background:rgba(26,10,18,.92);backdrop-filter:blur(8px)}
   </div>
 </header>
 
-<!-- ================= SOBRE MÍ + EXPERIENCIA ================= -->
 <section id="sobre-mi">
   <div class="wrap">
     <h2>Sobre mí <span class="script">&amp; trayectoria</span></h2>
@@ -373,7 +367,6 @@ dialog#lb::backdrop{background:rgba(26,10,18,.92);backdrop-filter:blur(8px)}
   </div>
 </section>
 
-<!-- ================= PROYECTOS ================= -->
 <section id="proyectos">
   <div class="wrap">
     <h2>Portafolio <span class="script">seleccionado</span></h2>
@@ -394,7 +387,7 @@ dialog#lb::backdrop{background:rgba(26,10,18,.92);backdrop-filter:blur(8px)}
       <article class="work-card" data-cat="branding">
         <div class="work-thumb">
           <div class="work-placeholder"><b>A Blue Moon</b><span>Branding &amp; packaging</span></div>
-          <img src="img_grafico/ablue_2" alt="Identidad visual de A Blue Moon" onerror="this.remove()">
+          <img src="img_grafico/ablue_1" alt="Identidad visual de A Blue Moon" onerror="this.remove()">
         </div>
         <div class="work-body">
           <span class="work-cat">Branding · Logotipo · Redes</span>
@@ -411,7 +404,7 @@ dialog#lb::backdrop{background:rgba(26,10,18,.92);backdrop-filter:blur(8px)}
       <article class="work-card" data-cat="editorial">
         <div class="work-thumb">
           <div class="work-placeholder"><b>Aurorea</b><span>Diseño editorial</span></div>
-          <img src="img_grafico/aurorea_1" alt="Portada y mandalas de Aurorea" onerror="this.remove()">
+          <img src="img_grafico/aurorea_3" alt="Título y mandalas de Aurorea" onerror="this.remove()">
         </div>
         <div class="work-body">
           <span class="work-cat">Editorial · Mandalas · Tipografía</span>
@@ -530,7 +523,6 @@ dialog#lb::backdrop{background:rgba(26,10,18,.92);backdrop-filter:blur(8px)}
   </div>
 </section>
 
-<!-- ================= CONTACTO ================= -->
 <section id="contacto">
   <div class="wrap">
     <h2>Hablemos <span class="script">de diseño</span></h2>
@@ -565,12 +557,10 @@ dialog#lb::backdrop{background:rgba(26,10,18,.92);backdrop-filter:blur(8px)}
   </div>
 </footer>
 
-<!-- ================= MODAL CASOS DE ESTUDIO ================= -->
 <dialog class="case-modal" id="caseModal" aria-label="Caso de estudio">
   <div class="case-box" id="caseContent"></div>
 </dialog>
 
-<!-- ================= LIGHTBOX ================= -->
 <dialog id="lb" aria-label="Imagen ampliada">
   <div class="lb">
     <img src="" alt="">
@@ -618,7 +608,7 @@ dialog#lb::backdrop{background:rgba(26,10,18,.92);backdrop-filter:blur(8px)}
   });
 })();
 
-/* ---------- CASOS DE ESTUDIO ---------- */
+/* ---------- CASOS DE ESTUDIO (con tus imágenes exactas) ---------- */
 var CASES = {
   ablue: {
     kicker: 'BRANDING · LOGOTIPO · PALETA · REDES SOCIALES',
@@ -635,9 +625,8 @@ var CASES = {
     ],
     quote: '“Diseñar para alguien que conoces bien es un ejercicio de disciplina: hay que separar el afecto del criterio, y encontrar cómo la personalidad de una persona puede vivir dentro de un sistema visual sin romperlo.”',
     imgs: [
-      ['ablue_2', 'Sistema visual, logotipo y mockups', '16/10'],
-      ['ablue_1', 'Aplicación en redes sociales', '4/3'],
-      ['ablue_3', 'Piezas de colección y cuidados', '4/3']
+      ['ablue_1', 'Sistema visual, mockups y paleta', '16/10', true],
+      ['ablue_2', 'Aplicación en redes sociales', '4/3', true]
     ]
   },
   aurorea: {
@@ -648,10 +637,9 @@ var CASES = {
     extra: '<p>Empecé observando los patrones que ya existen en la naturaleza: la geometría de una flor, la red de una hoja, la espiral de un nautilo. Con ellos construí las mandalas, para que cada figura fuera una traducción visual de algo real y no decoración.</p><p>Las mandalas principales se diseñaron en color, ligadas a las emociones de cada sección. Las de fondo, en blanco y negro con transparencia, acompañan los poemas sin competir con ellos.</p>',
     quote: '“El diseño editorial es silencioso: nadie debería notarlo al leer un poema, solo sentir que la lectura fluye.”',
     imgs: [
-      ['aurorea_1', 'Portada / título Aurorea', '16/10'],
-      ['aurorea_2', 'Referentes de la naturaleza', '4/3'],
-      ['aurorea_3', 'Textura de fondo', '4/3'],
-      ['aurorea_4', 'Resultado: mandalas y tramas', '4/3']
+      ['aurorea_3', 'Título Aurorea y geometría', '16/10', true],
+      ['aurorea_2', 'Textura de fondo', '4/3', true],
+      ['aurorea_1', 'Resultado: mandalas y tramas', '4/3', true]
     ]
   },
   aphra: {
@@ -662,9 +650,9 @@ var CASES = {
     extra: '<p>El resultado: un universo completo expresado en cinco medios: animación 2D, animación 3D, videomapping, videojuego 2D y videojuego 3D.</p><p><strong>Mi rol:</strong> fui editora de la animación 2D, coprogramadora en los dos videojuegos, e ilustradora y apoyo creativo en el desarrollo del universo y la biblia de mundo.</p>',
     quote: '“Lo más poderoso del diseño tiene capas que el usuario no ve: nadie leerá la biblia de mundo, pero la va a sentir.”',
     imgs: [
-      ['aphra_1', 'Escenario desierto y pirámide', '4/3'],
-      ['aphra_2', 'Escenario templo y sendero', '4/3'],
-      ['aphra_3', 'Personaje / criatura abeja', '4/3']
+      ['aphra_1', 'Escenario 1 · Desierto y pirámide', '4/3', true],
+      ['aphra_2', 'Escenario 2 · Templo y sendero', '4/3', true],
+      ['aphra_3', 'Personaje / criatura abeja', '4/3', true]
     ]
   },
   colitalia: {
@@ -682,12 +670,8 @@ var CASES = {
     ],
     quote: '“Cada capítulo tiene una frase conceptual, una imagen principal, imágenes secundarias, una textura o material y un recurso gráfico.”',
     imgs: [
-      ['col_italia_1', 'Capítulo editorial', '16/9'],
-      ['col_italia_2', 'Naturaleza, fibra y arquitectura', '16/9'],
-      ['col_italia_3', 'Botánica y seda verde', '16/9'],
-      ['col_italia_4', 'Moda y artesanía', '16/9'],
-      ['col_italia_5', 'Galería y paisaje', '16/9'],
-      ['col_italia_6', 'Café, mar y ciudad', '16/9']
+      ['col_italia_1', 'Tablero editorial 1', '16/9', true],
+      ['col_italia_2', 'Tablero editorial 2', '16/9', true]
     ]
   },
   artemisa: {
@@ -698,10 +682,8 @@ var CASES = {
     extra: '<p><strong>Proceso de creación:</strong> moodboard de inspiración, sketch base del personaje y hoja de vida del personaje antes de pasar al modelado orgánico del diorama.</p>',
     quote: '“Un personaje no empieza en el software: empieza en su carácter, su historia y su silueta.”',
     imgs: [
-      ['artemisa_1', 'Diorama 3D en Maya', '4/3'],
-      ['artemisa_2', 'Moodboard inspiración', '16/10'],
-      ['artemisa_3', 'Sketch base del personaje', '4/3'],
-      ['artemisa_4', 'Ficha / hoja de vida del personaje', '4/3']
+      ['artemisa_1', 'Diorama 3D en Maya', '4/3', true],
+      ['artemisa_2', 'Proceso: moodboard, sketch y hoja de vida', '16/10', true]
     ]
   },
   ilustracion: {
@@ -712,9 +694,9 @@ var CASES = {
     subtabs: true,
     quote: '“Cada pieza explora una obsesión distinta: el movimiento del entorno, la silueta de un auto o la geometría de una máscara.”',
     imgs: [
-      ['ilust_parque', 'Juego en el parque · Animación 2D', '16/10'],
-      ['ilust_autos', 'Autos personalizados · Ilustración', '16/10'],
-      ['ilust_cartas', 'Cartas sobre máscaras · Ilustración', '16/10']
+      ['ilust_parque', 'Juego en el parque · Animación 2D', '16/10', true],
+      ['ilust_autos', 'Autos personalizados · Ilustración', '16/9', true],
+      ['ilust_cartas', 'Cartas sobre máscaras · Ilustración', '16/9', true]
     ]
   },
   miaushield: {
@@ -725,7 +707,7 @@ var CASES = {
     extra: '<p><strong>Resultado:</strong> una etiqueta limpia y premium en tonos lavanda que se diferencia del clásico rojo/verde de la competencia. <strong>La etiqueta diseñada salió al mercado.</strong></p>',
     quote: '“El benchmark me dio los códigos de la categoría; la identidad me permitió romperlos con criterio.”',
     imgs: [
-      ['miau_1', 'Etiqueta final Miaushield', '16/10']
+      ['miau_1', 'Etiqueta final Miaushield', '16/10', true]
     ]
   },
   arcana: {
@@ -736,8 +718,8 @@ var CASES = {
     extra: '<p>El sistema visual usa azul profundo y composiciones limpias para transmitir seguridad y control. Participé además en el desarrollo frontend académico con React y Vite.</p>',
     quote: '“Una marca de seguridad residencial no tenía que verse fría: tenía que sentirse clara, moderna y en calma.”',
     imgs: [
-      ['arcana_1', 'Sistema de marca y aplicaciones', '16/10'],
-      ['arcana_2', 'Dashboard e interfaz', '16/10']
+      ['arcana_1', 'Sistema de marca y aplicaciones', '16/10', true],
+      ['arcana_2', 'Dashboard e interfaz', '16/10', true]
     ]
   }
 };
@@ -746,9 +728,9 @@ var CASES = {
   var modal = document.getElementById('caseModal');
   var content = document.getElementById('caseContent');
 
-  function imgTag(key, cap, ar) {
+  function imgTag(key, cap, ar, contain) {
     return '<figure>' +
-      '<div class="frame" style="--ar:' + ar + '" data-cap="' + cap + '">' +
+      '<div class="frame' + (contain ? ' contain' : '') + '" style="--ar:' + ar + '" data-cap="' + cap + '">' +
         '<div class="work-placeholder"><b>' + cap + '</b></div>' +
         '<img src="img_grafico/' + key + '" alt="' + cap + '" onerror="this.remove()">' +
       '</div>' +
@@ -787,9 +769,9 @@ var CASES = {
 
     if (c.subtabs) {
       html += '<div class="subtabs">' +
-        '<button type="button" class="subtab-btn" aria-selected="true">Juego en el parque</button>' +
-        '<button type="button" class="subtab-btn" aria-selected="false">Autos personalizados</button>' +
-        '<button type="button" class="subtab-btn" aria-selected="false">Cartas sobre máscaras</button>' +
+        '<button type="button" class="subtab-btn" aria-selected="true" data-target="0">Juego en el parque</button>' +
+        '<button type="button" class="subtab-btn" aria-selected="false" data-target="1">Autos personalizados</button>' +
+        '<button type="button" class="subtab-btn" aria-selected="false" data-target="2">Cartas sobre máscaras</button>' +
       '</div>' +
       '<p class="case-lead" id="ilustDesc"><strong>Juego en el parque:</strong> Concepto de animación 2D en el que se trabajan luces, sombras, deformaciones, movimiento y cambios en el entorno dependiendo del movimiento del personaje.</p>';
     }
@@ -797,7 +779,7 @@ var CASES = {
     if (c.quote) html += '<div class="case-quote">' + c.quote + '</div>';
 
     html += '<div class="case-gallery">';
-    c.imgs.forEach(function (im) { html += imgTag(im[0], im[1], im[2]); });
+    c.imgs.forEach(function (im) { html += imgTag(im[0], im[1], im[2], im[3]); });
     html += '</div>';
 
     content.innerHTML = html;
@@ -809,9 +791,9 @@ var CASES = {
     content.querySelectorAll('.swatch').forEach(function (sw) {
       sw.addEventListener('click', function () {
         if (navigator.clipboard) navigator.clipboard.writeText(sw.dataset.hex);
-        var old = sw.textContent;
+        var old = sw.innerHTML;
         sw.textContent = '¡Copiado ' + sw.dataset.hex + '!';
-        setTimeout(function () { sw.textContent = old; }, 1200);
+        setTimeout(function () { sw.innerHTML = old; }, 1200);
       });
     });
 
@@ -830,11 +812,11 @@ var CASES = {
         '<strong>Autos personalizados:</strong> Serie de conceptos de diseño de autos que exploran estilos y siluetas, desde deportivos elegantes hasta americanos clásicos, desde mi visión estética y mi pasión por los automóviles.',
         '<strong>Cartas sobre máscaras:</strong> Dos cartas, el 4 y la K, de un mazo inspirado en máscaras tribales. Cada una interpreta cómo ubicaría las máscaras en el espacio y qué elementos usaría, a partir de una máscara guía de madera.'
       ];
-      content.querySelectorAll('.subtab-btn').forEach(function (sb, i) {
+      content.querySelectorAll('.subtab-btn').forEach(function (sb) {
         sb.addEventListener('click', function () {
           content.querySelectorAll('.subtab-btn').forEach(function (x) { x.setAttribute('aria-selected', x === sb ? 'true' : 'false'); });
           var d = content.querySelector('#ilustDesc');
-          if (d) d.innerHTML = descs[i];
+          if (d) d.innerHTML = descs[Number(sb.dataset.target)];
         });
       });
     }
