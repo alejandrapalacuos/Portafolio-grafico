@@ -3,9 +3,10 @@ import streamlit.components.v1 as components
 import base64
 import os
 import re
+import glob
 
 st.set_page_config(
-    page_title="María Alejandra Palacios · Graphic Design Portfolio",
+    page_title="María Alejandra Palacios · Portafolio Diseño Gráfico",
     page_icon="🎨",
     layout="wide",
     initial_sidebar_state="collapsed"
@@ -30,6 +31,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 CARPETA_IMGS = "img_grafico"
+CARPETAS_BUSQUEDA = ["img_grafico", "img", ".", "images"]
 
 MAPA_IMAGENES = {
     "retrato": "68c0c715-60b8-4ca0-8bb4-819789b368eb.jpeg",
@@ -67,7 +69,39 @@ MAPA_IMAGENES = {
     "arcana_2": "IMG_6991.jpeg",
 }
 
-def resolver_archivo(nombre):
+def buscar_retrato():
+    """Busca la foto de perfil en múltiples carpetas y con múltiples nombres posibles."""
+    preferidos = [
+        "68c0c715-60b8-4ca0-8bb4-819789b368eb.jpeg",
+        "68c0c715-60b8-4ca0-8bb4-819789b368eb.jpg",
+        "68c0c715-60b8-4ca0-8bb4-819789b368eb.png",
+        "retrato.jpeg", "retrato.jpg", "retrato.png",
+        "perfil.jpeg", "perfil.jpg", "perfil.png",
+        "foto.jpeg", "foto.jpg", "foto.png",
+        "IMG_7000.jpeg", "IMG_7000.jpg"
+    ]
+    for carpeta in CARPETAS_BUSQUEDA:
+        if not os.path.isdir(carpeta):
+            continue
+        # 1. Nombres exactos preferidos
+        for nom in preferidos:
+            ruta = os.path.join(carpeta, nom)
+            if os.path.exists(ruta):
+                return ruta
+        # 2. Coincidencias por patrón (retrato, perfil, foto, 68c0c715...)
+        for patron in ["*68c0c715*", "*retrato*", "*Retrato*", "*perfil*", "*Perfil*", "*foto*", "*Foto*"]:
+            matches = glob.glob(os.path.join(carpeta, patron))
+            for m in matches:
+                if m.lower().endswith((".jpeg", ".jpg", ".png", ".webp")):
+                    return m
+    return None
+
+def resolver_archivo(nombre, clave=""):
+    if clave == "retrato":
+        r = buscar_retrato()
+        if r:
+            return r
+
     if not nombre:
         return None
     candidatos = [nombre]
@@ -80,18 +114,29 @@ def resolver_archivo(nombre):
         for e in [".jpeg", ".jpg", ".png", ".JPG", ".PNG"]:
             candidatos.append(base + e)
 
-    for carpeta in [CARPETA_IMGS, "."]:
+    for carpeta in CARPETAS_BUSQUEDA:
+        if not os.path.isdir(carpeta):
+            continue
         for cand in candidatos:
             ruta = os.path.join(carpeta, cand)
             if os.path.exists(ruta):
                 return ruta
+        # Búsqueda flexible sin distinguir mayúsculas
+        for f in os.listdir(carpeta):
+            if f.lower() == nombre.lower() or f.lower().replace(" ", "_") == nombre.lower().replace(" ", "_"):
+                return os.path.join(carpeta, f)
     return None
 
 def get_base64_image(image_path):
     with open(image_path, "rb") as f:
         encoded = base64.b64encode(f.read()).decode()
     ext = os.path.splitext(image_path)[1].lower()
-    mime = "image/png" if ext == ".png" else "image/jpeg"
+    if ext == ".png":
+        mime = "image/png"
+    elif ext == ".webp":
+        mime = "image/webp"
+    else:
+        mime = "image/jpeg"
     return f"data:{mime};base64,{encoded}"
 
 def procesar_html(archivo_html):
@@ -101,10 +146,11 @@ def procesar_html(archivo_html):
     def reemplazar_imagen(match):
         clave = match.group(1)
         nombre_archivo = MAPA_IMAGENES.get(clave, "")
-        ruta = resolver_archivo(nombre_archivo)
+        ruta = resolver_archivo(nombre_archivo, clave)
         if ruta:
             b64 = get_base64_image(ruta)
             return f'src="{b64}"'
+        print(f"⚠️ No encontrada imagen para '{clave}' ({nombre_archivo})")
         return 'data-missing="true"'
 
     return re.sub(r'src="img_grafico/([^"]+)"', reemplazar_imagen, html_content)
