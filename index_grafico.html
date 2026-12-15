@@ -26,7 +26,6 @@
   --shadow-paper: 0 12px 30px rgba(28,25,23,.10);
   --shadow-photo: 0 8px 22px rgba(28,25,23,.16);
 }
-
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --paper: #171314;
@@ -35,7 +34,7 @@
     --ink-soft: #CBB9B2;
     --pink-bubble: #E8A2BC;
     --pink-deep: #F2B8CE;
-    --berry: #B85D80;
+    --berry: #9D4E6B;
     --card: #241C1F;
     --line: rgba(246,239,232,.18);
     --tape: rgba(232,162,188,.24);
@@ -51,7 +50,7 @@
   --ink-soft: #CBB9B2;
   --pink-bubble: #E8A2BC;
   --pink-deep: #F2B8CE;
-  --berry: #B85D80;
+  --berry: #9D4E6B;
   --card: #241C1F;
   --line: rgba(246,239,232,.18);
   --tape: rgba(232,162,188,.24);
@@ -77,7 +76,6 @@ body{
   transition:background-color .3s,color .3s;
   overscroll-behavior-y:contain;
 }
-
 body::before{
   content:"";
   position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:var(--grain-opacity);
@@ -94,10 +92,10 @@ img{max-width:100%;display:block}
 .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:10px 18px;z-index:100}
 .skip:focus{left:0}
 
-/* Barra de navegación */
+/* Barra superior */
 header.topbar{
   position:fixed;top:12px;left:50%;transform:translateX(-50%);
-  width:calc(100% - 24px);max-width:920px;z-index:50;
+  width:calc(100% - 24px);max-width:940px;z-index:50;
   background:color-mix(in srgb,var(--paper) 92%,transparent);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border:1px solid var(--line);border-radius:999px;
@@ -192,13 +190,14 @@ header.topbar{
 .pill-btn.alt{background:var(--pink-bubble);color:#1C1917}
 .pill-btn.alt:hover{background:var(--pink-deep);color:#1C1917}
 
-/* Secciones */
+/* Secciones generales */
 section{padding:74px 0;border-bottom:1px solid var(--line);position:relative}
-.sec-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:30px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:24px}
 .sec-kicker{font-family:"Space Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:6px;display:block}
 .sec-title{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(36px,5vw,56px);line-height:1;font-weight:400}
 .sec-title em{font-style:italic;color:var(--pink-deep)}
 .sec-note{font-family:"Caveat",cursive;font-size:clamp(20px,2.2vw,26px);color:var(--ink-soft);max-width:34ch;text-align:right}
+.sub{color:var(--ink-soft);max-width:68ch;margin:0 0 28px;font-size:17px;font-weight:500}
 
 /* Sobre mí */
 .tour-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
@@ -246,76 +245,152 @@ section{padding:74px 0;border-bottom:1px solid var(--line);position:relative}
 .skill-tape h3{font-family:"Instrument Serif",serif;font-size:26px;margin-bottom:8px}
 .skill-tape p{font-size:15px;margin:0;color:var(--ink-soft)}
 
-/* Filtros y proyectos */
-.filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
-.f-btn{
-  padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);
-  font-family:"Space Mono",monospace;font-size:12px;font-weight:700;text-transform:uppercase;
+/* ---------- LÍNEA DE TIEMPO INTERACTIVA ---------- */
+.timeline-scrubber{
+  position:sticky;top:76px;z-index:30;
+  background:color-mix(in srgb,var(--card) 94%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:18px;
+  padding:12px 16px 10px;margin-bottom:38px;
+  box-shadow:var(--shadow-paper);
+  transition:background-color .3s,border-color .3s;
+}
+.scrubber-top{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font-family:"Space Mono",monospace;font-size:10.5px;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--ink-soft);margin-bottom:8px;
+}
+.scrubber-track{position:relative;height:4px;background:var(--line);border-radius:99px;margin-bottom:12px}
+.scrubber-fill{
+  height:100%;width:0%;background:var(--pink-deep);border-radius:99px;
+  transition:width .35s ease;
+}
+.scrubber-years{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.scrubber-years::-webkit-scrollbar{display:none}
+.scrub-btn{
+  flex:0 0 auto;padding:7px 14px;border-radius:999px;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  font-family:"Space Mono",monospace;font-size:11.5px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.04em;
   transition:all .2s;
 }
-.f-btn[aria-pressed="true"]{background:var(--pink-bubble);color:#1C1917;border-color:transparent;transform:scale(1.04)}
-.f-btn:hover:not([aria-pressed="true"]){background:var(--paper-2)}
+.scrub-btn:hover{background:var(--pink-bubble);color:#1C1917}
+.scrub-btn.active{background:var(--pink-bubble);color:#1C1917;border-color:transparent;transform:scale(1.04)}
 
-.works-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
-.work-card{
-  grid-column:span 6;background:var(--card);border:1px solid var(--line);
-  padding:16px 16px 20px;box-shadow:var(--shadow-paper);position:relative;
-  transition:transform .25s ease,box-shadow .25s ease;display:flex;flex-direction:column;
+.timeline{position:relative;padding:8px 0 12px}
+.timeline::before{
+  content:"";position:absolute;top:0;bottom:0;left:50%;
+  border-left:3px dashed var(--line);transform:translateX(-50%);
 }
-.work-card:nth-child(4n+1){transform:rotate(-.5deg)}
-.work-card:nth-child(4n+2){transform:rotate(.5deg)}
-.work-card:nth-child(4n+3){transform:rotate(.3deg)}
-.work-card:nth-child(4n+4){transform:rotate(-.4deg)}
-.work-card:hover{transform:translateY(-5px) rotate(0deg);box-shadow:0 18px 36px rgba(28,25,23,.18);z-index:3}
-.work-card.featured{grid-column:span 12}
-@media (min-width:820px){
-  .work-card.featured{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
+
+.tl-item{
+  position:relative;display:grid;
+  grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);
+  align-items:start;margin-bottom:46px;
 }
-.work-card::before{
+.tl-axis{
+  grid-column:2;display:flex;flex-direction:column;align-items:center;
+  position:relative;z-index:3;padding-top:16px;gap:8px;
+}
+.tl-dot{
+  width:16px;height:16px;border-radius:50%;
+  background:var(--paper);border:3px solid var(--pink-deep);
+  box-shadow:0 0 0 5px var(--paper);
+  transition:transform .25s,background .25s;
+}
+.tl-item.in-view .tl-dot{background:var(--pink-bubble);transform:scale(1.25)}
+.tl-date{
+  font-family:"Space Mono",monospace;font-size:10px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);
+  background:var(--paper);padding:2px 6px;border-radius:99px;
+  border:1px solid var(--line);white-space:nowrap;
+}
+.tl-year-stamp{
+  background:var(--pink-bubble);color:#1C1917;
+  border:2px solid var(--ink);border-radius:12px;
+  padding:4px 8px;font-family:"Shrikhand",cursive;font-size:22px;line-height:1;
+  box-shadow:3px 3px 0 var(--ink);
+  transform:rotate(-4deg);white-space:nowrap;text-align:center;
+}
+.tl-stage{
+  font-family:"Kalam",cursive;font-size:16px;line-height:1.15;text-align:center;
+  color:var(--ink-soft);max-width:92px;
+}
+
+.tl-card-wrap{grid-column:1;justify-self:end;width:100%;max-width:440px}
+.tl-item.tl-right .tl-card-wrap{grid-column:3;justify-self:start}
+
+.tl-card{
+  background:var(--card);border:1px solid var(--line);
+  padding:14px 14px 18px;box-shadow:var(--shadow-paper);
+  position:relative;cursor:pointer;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.tl-item.tl-left .tl-card{transform:rotate(-.6deg)}
+.tl-item.tl-right .tl-card{transform:rotate(.6deg)}
+.tl-card:hover{transform:translateY(-5px) rotate(0deg);box-shadow:0 18px 36px rgba(28,25,23,.18)}
+.tl-card::before{
   content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-2deg);
-  width:84px;height:20px;background:var(--tape);z-index:4;
+  width:80px;height:20px;background:var(--tape);z-index:4;
 }
-.work-visual{position:relative;overflow:hidden;background:#DCD3C7;border:1px solid var(--line)}
-.work-visual.ratio-16-9{aspect-ratio:16/9}
-.work-visual.ratio-4-3{aspect-ratio:4/3}
-.work-visual.ratio-16-10{aspect-ratio:16/10}
-.work-visual img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
-.work-card:hover .work-visual img{transform:scale(1.03)}
-.work-visual.bw img{filter:grayscale(1) contrast(1.06)}
-.work-fallback{
-  position:absolute;inset:0;z-index:0;display:grid;place-content:center;text-align:center;padding:16px;
-  background:linear-gradient(135deg,var(--paper-2),var(--paper));color:var(--ink-soft);
+.tl-media{
+  position:relative;overflow:hidden;background:var(--paper-2);
+  border:1px solid var(--line);aspect-ratio:16/10;
+  display:grid;place-items:center;
 }
-.work-fallback b{font-family:"Instrument Serif",serif;font-size:22px}
-
-.work-info{padding-top:15px;display:flex;flex-direction:column;flex:1}
-.work-card.featured .work-info{padding-top:0}
-.work-meta{font-family:"Space Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);margin-bottom:6px}
-.work-title{font-family:"Instrument Serif",serif;font-size:clamp(25px,3.1vw,33px);line-height:1.05;margin-bottom:8px}
-.work-desc{font-size:15.5px;color:var(--ink-soft);margin:0 0 16px;flex:1}
-.work-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.black-tag{
-  display:inline-block;background:var(--ink);color:var(--paper);padding:4px 10px;
-  font-family:"Space Mono",monospace;font-size:10.5px;font-weight:700;text-transform:uppercase;
+.tl-media.ratio-4-3{aspect-ratio:4/3}
+.tl-media.ratio-16-9{aspect-ratio:16/9}
+.tl-media img{
+  width:100%;height:100%;object-fit:contain;background:var(--card);
+  transition:transform .4s ease;
 }
-.berry-tag{
-  display:inline-block;background:var(--berry);color:#fff;padding:4px 10px;
-  font-family:"Space Mono",monospace;font-size:10.5px;font-weight:700;text-transform:uppercase;
+.tl-card:hover .tl-media img{transform:scale(1.03)}
+.tl-media-fallback{
+  position:absolute;inset:0;display:grid;place-content:center;text-align:center;
+  padding:14px;background:linear-gradient(135deg,var(--paper-2),var(--paper));
+  color:var(--ink-soft);font-family:"Instrument Serif",serif;font-size:22px;
 }
-.open-case{
-  padding:8px 16px;border-radius:999px;background:var(--pink-bubble);color:#1C1917;
-  font-family:"Space Mono",monospace;font-size:11.5px;font-weight:700;text-transform:uppercase;
+.tl-body{padding-top:14px}
+.tl-meta{
+  display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  font-family:"Space Mono",monospace;font-size:10.5px;text-transform:uppercase;
+  letter-spacing:.07em;color:var(--ink-soft);margin-bottom:6px;
+}
+.tl-title{font-family:"Instrument Serif",serif;font-size:clamp(25px,3vw,32px);line-height:1.05;margin-bottom:8px}
+.tl-desc{font-size:15px;color:var(--ink-soft);margin:0 0 14px;line-height:1.55}
+.tl-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tl-tag{
+  display:inline-block;background:var(--ink);color:var(--paper);
+  padding:4px 10px;font-family:"Space Mono",monospace;font-size:10px;
+  font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+}
+.tl-open{
+  padding:7px 15px;border-radius:999px;background:var(--pink-bubble);color:#1C1917;
+  font-family:"Space Mono",monospace;font-size:11px;font-weight:700;text-transform:uppercase;
   transition:transform .2s,background .2s;
 }
-.open-case:hover{transform:scale(1.04);background:var(--pink-deep)}
+.tl-open:hover{transform:scale(1.04);background:var(--pink-deep)}
 
-/* Modal */
+/* Notas de crecimiento entre años */
+.tl-growth-note{
+  position:relative;z-index:4;
+  display:flex;justify-content:center;margin:8px 0 42px;
+}
+.tl-growth-note span{
+  display:inline-block;background:var(--paper-2);
+  border:1px dashed var(--ink-soft);border-radius:999px;
+  padding:8px 20px;font-family:"Kalam",cursive;font-size:19px;
+  color:var(--ink);text-align:center;transform:rotate(-.8deg);
+  box-shadow:0 4px 12px rgba(28,25,23,.06);
+}
+
+/* Modal caso de estudio */
 dialog.case-modal{border:0;padding:0;background:transparent;max-width:min(96vw,1020px);width:100%;max-height:94dvh;overflow:visible}
 dialog.case-modal::backdrop{background:rgba(14,10,12,.86);backdrop-filter:blur(6px)}
 .case-sheet{
   background:var(--paper);color:var(--ink);border:1px solid var(--line);
   box-shadow:0 30px 80px rgba(0,0,0,.45);max-height:92dvh;overflow-y:auto;
-  padding:28px 32px 36px;position:relative;
+  padding:28px 32px 30px;position:relative;
 }
 .case-close{
   position:sticky;top:0;float:right;width:40px;height:40px;border-radius:50%;
@@ -326,27 +401,27 @@ dialog.case-modal::backdrop{background:rgba(14,10,12,.86);backdrop-filter:blur(6
 .case-top-meta{
   display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
   font-family:"Space Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;
-  color:var(--ink-soft);padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:24px;
+  color:var(--ink-soft);padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:22px;
 }
-.case-hero{position:relative;margin-bottom:24px}
+.case-hero{position:relative;margin-bottom:22px}
 .case-hero-kicker{
   font-family:"Space Mono",monospace;font-size:11.5px;font-weight:700;text-transform:uppercase;
   letter-spacing:.1em;color:var(--ink-soft);margin-bottom:6px;display:block;
 }
 .case-giant-title{
-  font-family:"Shrikhand",cursive;font-size:clamp(42px,7vw,82px);
-  color:var(--pink-bubble);line-height:.92;position:relative;z-index:2;margin-bottom:4px;
+  font-family:"Shrikhand",cursive;font-size:clamp(40px,7vw,78px);
+  color:var(--pink-bubble);line-height:.94;position:relative;z-index:2;margin-bottom:4px;
 }
-.case-subtitle{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(21px,2.6vw,30px);margin-bottom:16px}
-.case-cols{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start;margin-bottom:24px}
+.case-subtitle{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(21px,2.6vw,30px);margin-bottom:14px}
+.case-cols{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start;margin-bottom:20px}
 .case-body p{font-size:16.5px;margin:0 0 14px;line-height:1.65}
 .case-body strong{font-weight:700}
 .case-hand-note{
   font-family:"Kalam",cursive;font-size:20px;line-height:1.35;color:var(--pink-deep);
-  border-left:3px solid var(--pink-bubble);padding-left:14px;margin:18px 0;
+  border-left:3px solid var(--pink-bubble);padding-left:14px;margin:16px 0;
 }
 
-.palette-wrap{margin:16px 0 22px}
+.palette-wrap{margin:14px 0 20px}
 .palette-title{font-family:"Space Mono",monospace;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
 .palette-row{display:flex;flex-wrap:wrap;gap:8px}
 .swatch{
@@ -357,7 +432,7 @@ dialog.case-modal::backdrop{background:rgba(14,10,12,.86);backdrop-filter:blur(6
 .swatch:hover{transform:translateY(-2px)}
 .swatch i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:inline-block}
 
-.chapter-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chapter-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .chap-btn{
   padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);
   font-family:"Space Mono",monospace;font-size:11px;font-weight:700;text-transform:uppercase;
@@ -367,23 +442,16 @@ dialog.case-modal::backdrop{background:rgba(14,10,12,.86);backdrop-filter:blur(6
 .chap-panel h4{font-family:"Instrument Serif",serif;font-size:24px;margin-bottom:4px}
 .chap-panel p{margin:0;font-size:15.5px;color:var(--ink-soft)}
 
-.subtabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.subtab-btn{
-  padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);
-  font-family:"Space Mono",monospace;font-size:11px;font-weight:700;text-transform:uppercase;
-}
-.subtab-btn[aria-selected="true"]{background:var(--pink-bubble);color:#1C1917}
-
-.case-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:22px}
+.case-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:20px}
 .case-gallery figure{margin:0}
 .case-frame{
   position:relative;border:6px solid var(--card);box-shadow:var(--shadow-photo);
   overflow:hidden;background:#DDD4C8;cursor:zoom-in;aspect-ratio:var(--ar,16/10);
-  transition:transform .25s;
+  display:grid;place-items:center;transition:transform .25s;
 }
 .case-frame:hover{transform:translateY(-4px)}
-.case-frame img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
-.case-frame.contain img{object-fit:contain;background:var(--card)}
+.case-frame img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;background:var(--card)}
+.case-frame.cover img{object-fit:cover}
 .case-frame .work-fallback{z-index:0}
 .case-frame .tape-top{
   position:absolute;top:-2px;left:50%;transform:translateX(-50%) rotate(-2deg);
@@ -393,6 +461,20 @@ dialog.case-modal::backdrop{background:rgba(14,10,12,.86);backdrop-filter:blur(6
   font-family:"Space Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
   text-align:center;margin-top:10px;color:var(--ink-soft);
 }
+
+/* Navegación entre hitos dentro del modal */
+.case-nav{
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:26px;padding-top:18px;border-top:1px dashed var(--line);
+}
+.case-nav button{
+  padding:9px 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);
+  font-family:"Space Mono",monospace;font-size:11.5px;font-weight:700;
+  text-transform:uppercase;transition:all .2s;
+}
+.case-nav button:hover:not(:disabled){background:var(--pink-bubble);color:#1C1917}
+.case-nav button:disabled{opacity:.35;cursor:not-allowed}
 
 /* Contacto */
 .wrap-section{background:var(--paper-2);padding:80px 0 90px}
@@ -455,9 +537,25 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
   .hero-cutout{margin:0 auto}
   .tour-grid,.case-cols,.wrap-grid{grid-template-columns:1fr}
   .sec-note{text-align:left}
-  .works-grid{grid-template-columns:1fr}
-  .work-card,.work-card.featured{grid-column:1 / -1}
   .brand{display:none}
+}
+
+@media (max-width:700px){
+  .timeline::before{left:28px;transform:none}
+  .tl-item{display:block;padding-left:64px;margin-bottom:36px}
+  .tl-axis{
+    position:absolute;left:14px;top:0;width:28px;
+    padding-top:12px;gap:6px;
+  }
+  .tl-card-wrap{max-width:none;width:100%}
+  .tl-item.tl-left .tl-card,
+  .tl-item.tl-right .tl-card{transform:none}
+  .tl-year-stamp{font-size:13px;padding:3px 6px;min-width:42px;border-radius:8px;box-shadow:2px 2px 0 var(--ink)}
+  .tl-stage{display:none}
+  .tl-date{font-size:9px;padding:1px 5px}
+  .tl-growth-note{margin:4px 0 34px;justify-content:flex-start;padding-left:16px}
+  .tl-growth-note span{font-size:17px;padding:7px 16px;transform:none}
+  .timeline-scrubber{top:64px;padding:10px 12px 8px;border-radius:14px}
 }
 
 @media (max-width:600px){
@@ -476,17 +574,11 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
   .hero-bottom{gap:12px}
   .hero-lead{font-size:16px}
   section{padding:52px 0}
-  .sec-head{margin-bottom:22px}
+  .sec-head{margin-bottom:20px}
   .sec-title{font-size:clamp(30px,8.5vw,44px)}
   .sec-note{font-size:19px}
   .tour-note{padding:22px 18px}
-  .works-grid{gap:18px}
-  .work-card{padding:13px 13px 16px}
-  .work-card::before{width:68px;height:16px;top:-8px}
-  .work-title{font-size:25px}
-  .work-meta{font-size:10px}
-  .work-desc{font-size:14.5px}
-  .case-sheet{padding:20px 16px 28px}
+  .case-sheet{padding:20px 16px 26px}
   .case-giant-title{font-size:clamp(36px,12vw,60px)}
   .case-subtitle{font-size:20px}
   .case-gallery{grid-template-columns:1fr}
@@ -494,6 +586,8 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
   .wrap-links{font-size:12px}
   .envelope{padding:20px 14px 16px}
   .letter-paper{padding:18px 16px;font-size:17px;line-height:25px}
+  .tl-title{font-size:25px}
+  .tl-desc{font-size:14.5px}
 }
 </style>
 </head>
@@ -506,7 +600,7 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
     <nav class="nav-links" aria-label="Secciones">
       <a href="#tour">Sobre mí</a>
       <a href="#skills">Habilidades</a>
-      <a href="#works">Proyectos</a>
+      <a href="#timeline-section">Trayectoria</a>
       <a href="#wrap">Contacto</a>
     </nav>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Cambiar a modo oscuro">☾</button>
@@ -556,12 +650,12 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
         <div class="hero-role">Identidad visual · Editorial · 3D y 2D · Marca</div>
         <p class="hero-lead">Me interesa el diseño que <strong>se siente más de lo que se nota</strong>: marcas con criterio, libros que se leen sin esfuerzo y universos visuales con una lógica detrás.</p>
         <div class="hero-cta-row">
-          <a class="pill-btn" href="#works">Explorar proyectos ↓</a>
+          <a class="pill-btn" href="#timeline-section">Ver mi trayectoria ↓</a>
           <a class="pill-btn alt" href="mailto:alejapalacios965@gmail.com">Escríbeme</a>
         </div>
       </div>
       <div style="font-family:'Space Mono',monospace;font-size:11.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.08em">
-        Desliza para explorar<br>8 proyectos ✦
+        10 hitos · 2022 → 2026
       </div>
     </div>
   </div>
@@ -657,163 +751,300 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
   </div>
 </section>
 
-<!-- PROYECTOS -->
-<section id="works">
+<!-- LÍNEA DE TIEMPO INTERACTIVA -->
+<section id="timeline-section">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="sec-kicker">03 · Trabajos seleccionados</span>
-        <h2 class="sec-title">Visuales. <em>Fotografías.</em> Ojo estético.</h2>
+        <span class="sec-kicker">03 · Trayectoria</span>
+        <h2 class="sec-title">Mi evolución <em>en el tiempo</em></h2>
       </div>
-      <div class="sec-note">Toca una pieza para abrir el caso completo →</div>
+      <div class="sec-note">De 2022 a 2026, un proyecto a la vez ✦</div>
     </div>
 
-    <div class="filter-row" role="group" aria-label="Filtrar portafolio">
-      <button class="f-btn" data-filter="all" aria-pressed="true">Todos</button>
-      <button class="f-btn" data-filter="branding" aria-pressed="false">Marca</button>
-      <button class="f-btn" data-filter="editorial" aria-pressed="false">Editorial</button>
-      <button class="f-btn" data-filter="3d" aria-pressed="false">3D y animación</button>
-      <button class="f-btn" data-filter="ilustracion" aria-pressed="false">Ilustración</button>
-      <button class="f-btn" data-filter="digital" aria-pressed="false">Digital</button>
+    <p class="sub">Cada hito cuenta una etapa del proceso: qué aprendí, con qué medio exploré y cómo se conecta con lo que hago hoy. Toca un año o cualquier proyecto para abrir su historia.</p>
+
+    <div class="timeline-scrubber" aria-label="Navegación por años">
+      <div class="scrubber-top">
+        <span>Recorrido</span>
+        <span id="scrubberLabel">2022 · El comienzo</span>
+      </div>
+      <div class="scrubber-track">
+        <div class="scrubber-fill" id="scrubberFill"></div>
+      </div>
+      <div class="scrubber-years" role="tablist" aria-label="Años del portafolio">
+        <button class="scrub-btn active" type="button" data-target="2022">2022</button>
+        <button class="scrub-btn" type="button" data-target="2023">2023</button>
+        <button class="scrub-btn" type="button" data-target="2024">2024</button>
+        <button class="scrub-btn" type="button" data-target="2026">2025–26</button>
+      </div>
     </div>
 
-    <div class="works-grid" id="worksGrid">
+    <div class="timeline" id="timeline">
 
-      <!-- 01 A BLUE MOON -->
-      <article class="work-card featured" data-cat="branding">
-        <div class="work-visual ratio-16-10">
-          <div class="work-fallback"><b>A Blue Moon</b><span>Marca · Joyería</span></div>
-          <img src="img_grafico/ablue_1" alt="Identidad A Blue Moon" onerror="this.style.display='none'">
+      <!-- 2022 -->
+      <div class="tl-item tl-left" data-case="ablue" data-year="2022">
+        <div class="tl-card-wrap">
+          <article class="tl-card">
+            <div class="tl-media">
+              <div class="tl-media-fallback">A Blue Moon</div>
+              <img src="img_grafico/ablue_1" alt="Identidad A Blue Moon" onerror="this.style.display='none'">
+            </div>
+            <div class="tl-body">
+              <div class="tl-meta"><span>2022</span><span>Marca · Joyería</span></div>
+              <h3 class="tl-title">A Blue Moon</h3>
+              <p class="tl-desc">Identidad visual que equilibra elegancia, minimalismo y calidez para una joyería fundada por una mujer con mucha personalidad.</p>
+              <div class="tl-actions">
+                <span class="tl-tag">Branding</span>
+                <button class="tl-open" type="button" data-case="ablue">Abrir historia →</button>
+              </div>
+            </div>
+          </article>
         </div>
-        <div class="work-info">
-          <span class="work-meta">01 · Marca · Logotipo · Paleta · Redes</span>
-          <h3 class="work-title">A Blue Moon</h3>
-          <p class="work-desc">Identidad de marca para una joyería que equilibra la elegancia sobria con la calidez genuina de su fundadora. Pilares: elegancia, minimalismo y calidez.</p>
-          <div class="work-actions">
-            <span class="black-tag">marca</span>
-            <button class="open-case" type="button" data-case="ablue">Ver caso →</button>
-          </div>
+        <div class="tl-axis">
+          <div class="tl-year-stamp">2022</div>
+          <span class="tl-stage">El comienzo</span>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <span class="tl-date">2022</span>
         </div>
-      </article>
+      </div>
 
-      <!-- 02 AUROAREA -->
-      <article class="work-card" data-cat="editorial">
-        <div class="work-visual ratio-16-10 bw">
-          <div class="work-fallback"><b>Aurorea</b><span>Diseño editorial</span></div>
-          <img src="img_grafico/aurorea_3" alt="Título Aurorea y geometría" onerror="this.style.display='none'">
-        </div>
-        <div class="work-info">
-          <span class="work-meta">02 · Editorial · Mandalas · Tipografía</span>
-          <h3 class="work-title">Aurorea</h3>
-          <p class="work-desc">Libro de poemas del profesor Jorge Uribe (2022). Mandalas construidas desde patrones de la naturaleza y composición tipográfica silenciosa.</p>
-          <div class="work-actions">
-            <span class="berry-tag">editorial</span>
-            <button class="open-case" type="button" data-case="aurorea">Ver caso →</button>
-          </div>
-        </div>
-      </article>
+      <div class="tl-growth-note"><span>Del branding al papel, el 3D y el movimiento: aprender haciendo.</span></div>
 
-      <!-- 03 APHRA -->
-      <article class="work-card" data-cat="ilustracion 3d">
-        <div class="work-visual ratio-4-3">
-          <div class="work-fallback"><b>Aphra</b><span>Universo narrativo</span></div>
-          <img src="img_grafico/aphra_1" alt="Mapa ilustrado de Aphra" onerror="this.style.display='none'">
+      <!-- 2023 · Aurorea -->
+      <div class="tl-item tl-right" data-case="aurorea" data-year="2023">
+        <div class="tl-card-wrap">
+          <article class="tl-card">
+            <div class="tl-media">
+              <div class="tl-media-fallback">Aurorea</div>
+              <img src="img_grafico/aurorea_3" alt="Título Aurorea y geometría" onerror="this.style.display='none'">
+            </div>
+            <div class="tl-body">
+              <div class="tl-meta"><span>2023</span><span>Editorial · Mandalas</span></div>
+              <h3 class="tl-title">Aurorea</h3>
+              <p class="tl-desc">Interior completo de un libro de poemas: mandalas inspiradas en patrones naturales y composición tipográfica silenciosa.</p>
+              <div class="tl-actions">
+                <span class="tl-tag">Editorial</span>
+                <button class="tl-open" type="button" data-case="aurorea">Abrir historia →</button>
+              </div>
+            </div>
+          </article>
         </div>
-        <div class="work-info">
-          <span class="work-meta">03 · Ilustración · Animación 2D · Videojuego</span>
-          <h3 class="work-title">Aphra</h3>
-          <p class="work-desc">Universo de ciencia ficción con Sipto, un hongo paleontólogo que viaja por cinco civilizaciones y cinco medios.</p>
-          <div class="work-actions">
-            <span class="black-tag">universo narrativo</span>
-            <button class="open-case" type="button" data-case="aphra">Ver caso →</button>
-          </div>
+        <div class="tl-axis">
+          <div class="tl-year-stamp">2023</div>
+          <span class="tl-stage">Exploración</span>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <span class="tl-date">2023</span>
         </div>
-      </article>
+      </div>
 
-      <!-- 04 COLOMBIA x ITALIA -->
-      <article class="work-card" data-cat="editorial">
-        <div class="work-visual ratio-16-9">
-          <div class="work-fallback"><b>Colombia × Italia</b><span>Dirección de arte</span></div>
-          <img src="img_grafico/col_italia_1" alt="Moodboard editorial Colombia e Italia" onerror="this.style.display='none'">
+      <!-- 2023 · Artemisa -->
+      <div class="tl-item tl-left" data-case="artemisa" data-year="2023">
+        <div class="tl-card-wrap">
+          <article class="tl-card">
+            <div class="tl-media ratio-4-3">
+              <div class="tl-media-fallback">Artemisa</div>
+              <img src="img_grafico/artemisa_1" alt="Diorama 3D de Artemisa en Maya" onerror="this.style.display='none'">
+            </div>
+            <div class="tl-body">
+              <div class="tl-meta"><span>2023</span><span>Modelado 3D · Maya</span></div>
+              <h3 class="tl-title">Artemisa</h3>
+              <p class="tl-desc">Diorama y diseño de personaje de un hada de la sabana: alas frágiles, carácter fuerte y modelado orgánico desde cero.</p>
+              <div class="tl-actions">
+                <span class="tl-tag">3D &amp; Personaje</span>
+                <button class="tl-open" type="button" data-case="artemisa">Abrir historia →</button>
+              </div>
+            </div>
+          </article>
         </div>
-        <div class="work-info">
-          <span class="work-meta">04 · Moodboard · Editorial · Póster</span>
-          <h3 class="work-title">Colombia × Italia</h3>
-          <p class="work-desc">Dirección de arte editorial en seis capítulos conceptuales que conectan moda, materiales y diseño de Colombia e Italia.</p>
-          <div class="work-actions">
-            <span class="berry-tag">dirección de arte</span>
-            <button class="open-case" type="button" data-case="colitalia">Ver caso →</button>
-          </div>
+        <div class="tl-axis">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <span class="tl-date">2023</span>
         </div>
-      </article>
+      </div>
 
-      <!-- 05 ARTEMISA -->
-      <article class="work-card" data-cat="3d ilustracion">
-        <div class="work-visual ratio-4-3">
-          <div class="work-fallback"><b>Artemisa</b><span>Modelado 3D</span></div>
-          <img src="img_grafico/artemisa_1" alt="Diorama 3D de Artemisa en Maya" onerror="this.style.display='none'">
+      <!-- 2023 · Juego en el parque -->
+      <div class="tl-item tl-right" data-case="parque" data-year="2023">
+        <div class="tl-card-wrap">
+          <article class="tl-card">
+            <div class="tl-media ratio-16-9">
+              <div class="tl-media-fallback">Juego en el parque</div>
+              <img src="img_grafico/ilust_parque" alt="Juego en el parque animación 2D" onerror="this.style.display='none'">
+            </div>
+            <div class="tl-body">
+              <div class="tl-meta"><span>2023</span><span>Animación 2D</span></div>
+              <h3 class="tl-title">Juego en el parque</h3>
+              <p class="tl-desc">Ejercicio de animación 2D sobre luces, sombras, deformaciones y cambios del entorno según el movimiento del personaje.</p>
+              <div class="tl-actions">
+                <span class="tl-tag">Animación 2D</span>
+                <button class="tl-open" type="button" data-case="parque">Abrir historia →</button>
+              </div>
+            </div>
+          </article>
         </div>
-        <div class="work-info">
-          <span class="work-meta">05 · Maya · Modelado orgánico · Diorama</span>
-          <h3 class="work-title">Artemisa</h3>
-          <p class="work-desc">Diseño de personaje y diorama 3D de un hada de la sabana con alas frágiles y un carácter decidido.</p>
-          <div class="work-actions">
-            <span class="black-tag">3D · Maya</span>
-            <button class="open-case" type="button" data-case="artemisa">Ver caso →</button>
-          </div>
+        <div class="tl-axis">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <span class="tl-date">2023</span>
         </div>
-      </article>
+      </div>
 
-      <!-- 06 ILUSTRACIÓN Y ANIMACIÓN -->
-      <article class="work-card" data-cat="ilustracion 3d">
-        <div class="work-visual ratio-16-9">
-          <div class="work-fallback"><b>Ilustración y animación</b><span>2D · Autos · Cartas</span></div>
-          <img src="img_grafico/ilust_parque" alt="Juego en el parque animación 2D" onerror="this.style.display='none'">
+      <!-- 2023 · Autos personalizados -->
+      <div class="tl-item tl-left" data-case="autos" data-year="2023">
+        <div class="tl-card-wrap">
+          <article class="tl-card">
+            <div class="tl-media ratio-16-9">
+              <div class="tl-media-fallback">Autos personalizados</div>
+              <img src="img_grafico/ilust_autos" alt="Autos personalizados ilustración" onerror="this.style.display='none'">
+            </div>
+            <div class="tl-body">
+              <div class="tl-meta"><span>2023</span><span>Ilustración</span></div>
+              <h3 class="tl-title">Autos personalizados</h3>
+              <p class="tl-desc">Serie de conceptos de autos que exploran siluetas y estilos, desde deportivos elegantes hasta clásicos americanos.</p>
+              <div class="tl-actions">
+                <span class="tl-tag">Ilustración</span>
+                <button class="tl-open" type="button" data-case="autos">Abrir historia →</button>
+              </div>
+            </div>
+          </article>
         </div>
-        <div class="work-info">
-          <span class="work-meta">06 · Animación 2D · Ilustración · Cartas</span>
-          <h3 class="work-title">Ilustración y animación</h3>
-          <p class="work-desc">Tres ejercicios de estilo y movimiento: Juego en el parque, Autos personalizados y Cartas sobre máscaras.</p>
-          <div class="work-actions">
-            <span class="berry-tag">2D e ilustración</span>
-            <button class="open-case" type="button" data-case="ilustracion">Ver caso →</button>
-          </div>
+        <div class="tl-axis">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <span class="tl-date">2023</span>
         </div>
-      </article>
+      </div>
 
-      <!-- 07 MIAUSHIELD -->
-      <article class="work-card" data-cat="branding editorial">
-        <div class="work-visual ratio-16-10">
-          <div class="work-fallback"><b>Miaushield</b><span>Etiqueta en el mercado</span></div>
-          <img src="img_grafico/miau_1" alt="Etiqueta Miaushield" onerror="this.style.display='none'">
+      <!-- 2023 · Cartas sobre máscaras -->
+      <div class="tl-item tl-right" data-case="cartas" data-year="2023">
+        <div class="tl-card-wrap">
+          <article class="tl-card">
+            <div class="tl-media ratio-16-9">
+              <div class="tl-media-fallback">Cartas sobre máscaras</div>
+              <img src="img_grafico/ilust_cartas" alt="Cartas sobre máscaras ilustración" onerror="this.style.display='none'">
+            </div>
+            <div class="tl-body">
+              <div class="tl-meta"><span>2023</span><span>Ilustración</span></div>
+              <h3 class="tl-title">Cartas sobre máscaras</h3>
+              <p class="tl-desc">Diseño de cartas (4 y K) para un mazo inspirado en máscaras tribales, con composición geométrica y paleta fría.</p>
+              <div class="tl-actions">
+                <span class="tl-tag">Ilustración</span>
+                <button class="tl-open" type="button" data-case="cartas">Abrir historia →</button>
+              </div>
+            </div>
+          </article>
         </div>
-        <div class="work-info">
-          <span class="work-meta">07 · Empaque · Marca · Benchmark</span>
-          <h3 class="work-title">Miaushield</h3>
-          <p class="work-desc">Identidad y etiqueta para spray repelente anti-rasguños para gatos. Benchmark de categoría y lanzamiento al mercado.</p>
-          <div class="work-actions">
-            <span class="black-tag">empaque</span>
-            <button class="open-case" type="button" data-case="miaushield">Ver caso →</button>
-          </div>
+        <div class="tl-axis">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <span class="tl-date">2023</span>
         </div>
-      </article>
+      </div>
 
-      <!-- 08 ARCANA -->
-      <article class="work-card" data-cat="branding digital">
-        <div class="work-visual ratio-16-10 bw">
-          <div class="work-fallback"><b>Arcana</b><span>Marca e interfaz</span></div>
-          <img src="img_grafico/arcana_1" alt="Sistema de marca Arcana" onerror="this.style.display='none'">
+      <div class="tl-growth-note"><span>Cuando el diseño dejó de ser piezas sueltas y empezó a construir un mundo.</span></div>
+
+      <!-- 2024 · Aphra -->
+      <div class="tl-item tl-left" data-case="aphra" data-year="2024">
+        <div class="tl-card-wrap">
+          <article class="tl-card">
+            <div class="tl-media ratio-4-3">
+              <div class="tl-media-fallback">Aphra</div>
+              <img src="img_grafico/aphra_1" alt="Mapa ilustrado de Aphra" onerror="this.style.display='none'">
+            </div>
+            <div class="tl-body">
+              <div class="tl-meta"><span>2024</span><span>Universo narrativo</span></div>
+              <h3 class="tl-title">Aphra</h3>
+              <p class="tl-desc">Universo de ciencia ficción con Sipto, un hongo paleontólogo que viaja por cinco civilizaciones y cinco medios.</p>
+              <div class="tl-actions">
+                <span class="tl-tag">Worldbuilding</span>
+                <button class="tl-open" type="button" data-case="aphra">Abrir historia →</button>
+              </div>
+            </div>
+          </article>
         </div>
-        <div class="work-info">
-          <span class="work-meta">08 · Marca · Interfaz · Landing</span>
-          <h3 class="work-title">Arcana</h3>
-          <p class="work-desc">Identidad visual, manual de marca, landing y sistema de interfaz para una plataforma de acceso residencial.</p>
-          <div class="work-actions">
-            <span class="berry-tag">marca + UI</span>
-            <button class="open-case" type="button" data-case="arcana">Ver caso →</button>
-          </div>
+        <div class="tl-axis">
+          <div class="tl-year-stamp">2024</div>
+          <span class="tl-stage">Crear mundos</span>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <span class="tl-date">2024</span>
         </div>
-      </article>
+      </div>
+
+      <div class="tl-growth-note"><span>Del universo imaginado al producto real: marcas que salen al mercado y plataformas que se usan.</span></div>
+
+      <!-- 2025-2026 · Miaushield -->
+      <div class="tl-item tl-right" data-case="miaushield" data-year="2026">
+        <div class="tl-card-wrap">
+          <article class="tl-card">
+            <div class="tl-media">
+              <div class="tl-media-fallback">Miaushield</div>
+              <img src="img_grafico/miau_1" alt="Etiqueta Miaushield" onerror="this.style.display='none'">
+            </div>
+            <div class="tl-body">
+              <div class="tl-meta"><span>2025–2026</span><span>Empaque · Freelance</span></div>
+              <h3 class="tl-title">Miaushield</h3>
+              <p class="tl-desc">Identidad y etiqueta para spray anti-rasguños para gatos; benchmark de categoría y lanzamiento al mercado.</p>
+              <div class="tl-actions">
+                <span class="tl-tag">Packaging</span>
+                <button class="tl-open" type="button" data-case="miaushield">Abrir historia →</button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="tl-axis">
+          <div class="tl-year-stamp">2025–26</div>
+          <span class="tl-stage">Producto real</span>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <span class="tl-date">2025–26</span>
+        </div>
+      </div>
+
+      <!-- 2026 · Colombia x Italia -->
+      <div class="tl-item tl-left" data-case="colitalia" data-year="2026">
+        <div class="tl-card-wrap">
+          <article class="tl-card">
+            <div class="tl-media">
+              <div class="tl-media-fallback">Colombia × Italia</div>
+              <img src="img_grafico/col_italia_1" alt="Moodboard editorial Colombia e Italia" onerror="this.style.display='none'">
+            </div>
+            <div class="tl-body">
+              <div class="tl-meta"><span>2026</span><span>Dirección de arte</span></div>
+              <h3 class="tl-title">Colombia × Italia</h3>
+              <p class="tl-desc">Moodboard editorial en seis capítulos que conectan moda, materiales y diseño entre Colombia e Italia.</p>
+              <div class="tl-actions">
+                <span class="tl-tag">Art Direction</span>
+                <button class="tl-open" type="button" data-case="colitalia">Abrir historia →</button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="tl-axis">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <span class="tl-date">2026</span>
+        </div>
+      </div>
+
+      <!-- 2026 · Arcana -->
+      <div class="tl-item tl-right" data-case="arcana" data-year="2026">
+        <div class="tl-card-wrap">
+          <article class="tl-card">
+            <div class="tl-media">
+              <div class="tl-media-fallback">Arcana</div>
+              <img src="img_grafico/arcana_1" alt="Sistema de marca Arcana" onerror="this.style.display='none'">
+            </div>
+            <div class="tl-body">
+              <div class="tl-meta"><span>2026</span><span>Marca e interfaz</span></div>
+              <h3 class="tl-title">Arcana</h3>
+              <p class="tl-desc">Estrategia de marca, manual de identidad, landing e interfaz para una plataforma de acceso residencial.</p>
+              <div class="tl-actions">
+                <span class="tl-tag">Marca + UI</span>
+                <button class="tl-open" type="button" data-case="arcana">Abrir historia →</button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="tl-axis">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <span class="tl-date">2026</span>
+        </div>
+      </div>
 
     </div>
   </div>
@@ -883,7 +1114,6 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
   var saved = null;
   try { saved = localStorage.getItem('theme_grafico'); } catch(e){}
   if (saved) root.dataset.theme = saved;
-
   function isDark(){
     return root.dataset.theme
       ? root.dataset.theme === 'dark'
@@ -902,28 +1132,90 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
   paint();
 })();
 
-/* Filtros */
+/* Scrubber interactivo de la línea de tiempo */
 (function(){
-  var btns = document.querySelectorAll('.f-btn');
-  var cards = document.querySelectorAll('.work-card');
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.scrub-btn'));
+  var fill = document.getElementById('scrubberFill');
+  var label = document.getElementById('scrubberLabel');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.tl-item'));
+  var years = ['2022','2023','2024','2026'];
+  var stageNames = {
+    '2022': 'El comienzo',
+    '2023': 'Exploración de medios',
+    '2024': 'Creación de mundos',
+    '2026': 'Producto real'
+  };
+
+  function scrollToYear(year){
+    var el = document.querySelector('.tl-item[data-year="' + year + '"]');
+    if (!el) return;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - 130;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+
   btns.forEach(function(b){
     b.addEventListener('click', function(){
-      var f = b.dataset.filter;
-      btns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      cards.forEach(function(c){
-        var cats = (c.dataset.cat || '').split(' ');
-        c.hidden = (f !== 'all') && (cats.indexOf(f) === -1);
-      });
+      scrollToYear(b.dataset.target);
     });
   });
+
+  function updateScrubber(){
+    var activeIdx = 0;
+    var marker = window.pageYOffset + 200;
+    years.forEach(function(y, i){
+      var first = document.querySelector('.tl-item[data-year="' + y + '"]');
+      if (first && (first.offsetTop + first.offsetParent.offsetTop) <= marker) {
+        activeIdx = i;
+      }
+    });
+    // Fallback usando bounding rect para iframe
+    var best = 0;
+    years.forEach(function(y, i){
+      var first = document.querySelector('.tl-item[data-year="' + y + '"]');
+      if (first && first.getBoundingClientRect().top <= 190) best = i;
+    });
+    activeIdx = best;
+
+    btns.forEach(function(b, i){
+      b.classList.toggle('active', i === activeIdx);
+    });
+    var pct = years.length > 1 ? (activeIdx / (years.length - 1)) * 100 : 0;
+    fill.style.width = pct + '%';
+    label.textContent = years[activeIdx] + ' · ' + stageNames[years[activeIdx]];
+  }
+
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (!ticking) {
+      window.requestAnimationFrame(function(){
+        updateScrubber();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+  updateScrubber();
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) e.target.classList.add('in-view');
+        else e.target.classList.remove('in-view');
+      });
+    }, { rootMargin: '-15% 0px -55% 0px' });
+    items.forEach(function(it){ io.observe(it); });
+  }
 })();
 
-/* Casos de estudio */
+/* Casos de estudio + navegación anterior/siguiente */
+var TIMELINE_ORDER = ['ablue','aurorea','artemisa','parque','autos','cartas','aphra','miaushield','colitalia','arcana'];
+
 var CASES = {
   ablue: {
+    year: '2022',
     kicker: 'MARCA · LOGOTIPO · PALETA · REDES SOCIALES',
     title: 'A Blue Moon',
-    meta: 'Identidad de marca para una joyería · 2024',
+    meta: 'Identidad de marca para una joyería · 2022',
     lead: 'A Blue Moon es una joyería fundada por una mujer extrovertida, cálida y llena de personalidad. El reto no era solo crear una marca bonita: era encontrar el equilibrio entre la elegancia sobria que proyectara valor y confianza, y la calidez genuina de la persona detrás de cada pieza.',
     extra: '<p>Empecé entendiendo a la fundadora: su personalidad, sus referentes y el cliente al que quería llegar. De ahí salieron los pilares de la marca (<strong>elegancia, minimalismo y calidez</strong>) y desde ellos tomé cada decisión visual.</p>',
     palette: [
@@ -935,225 +1227,75 @@ var CASES = {
     ],
     quote: '“Diseñar para alguien que conoces bien es un ejercicio de disciplina: hay que separar el afecto del criterio, y encontrar cómo la personalidad de una persona puede vivir dentro de un sistema visual sin romperlo.”',
     imgs: [
-      ['ablue_1', 'Sistema visual, mockups y paleta', '16/10', true],
-      ['ablue_2', 'Aplicación en redes sociales', '4/3', true]
+      ['ablue_1', 'Sistema visual, mockups y paleta', '16/10'],
+      ['ablue_2', 'Aplicación en redes sociales', '4/3']
     ]
   },
   aurorea: {
+    year: '2023',
     kicker: 'EDITORIAL · MANDALAS · TIPOGRAFÍA · IMPRESIÓN',
     title: 'Aurorea',
-    meta: 'Diseño editorial de un libro de poemas · 2022',
+    meta: 'Diseño editorial de un libro de poemas · 2023',
     lead: 'Libro de poemas del profesor Jorge Uribe, creado para un concurso de escritura creativa. El encargo: diseñar el interior completo, las mandalas principales, los separadores de capítulos y la composición tipográfica de cada poema en el espacio de impresión.',
     extra: '<p>Empecé observando los patrones que ya existen en la naturaleza: la geometría de una flor, la red de una hoja, la espiral de un nautilo. Con ellos construí las mandalas, para que cada figura fuera una traducción visual de algo real y no decoración.</p><p>Las mandalas principales se diseñaron en color, ligadas a las emociones de cada sección. Las de fondo, en blanco y negro con transparencia, acompañan los poemas sin competir con ellos.</p>',
     quote: '“El diseño editorial es silencioso: nadie debería notarlo al leer un poema, solo sentir que la lectura fluye.”',
     imgs: [
-      ['aurorea_3', 'Título Aurorea y geometría', '16/10', true],
-      ['aurorea_2', 'Textura de fondo', '4/3', true],
-      ['aurorea_1', 'Resultado: mandalas y tramas', '4/3', true]
-    ]
-  },
-  aphra: {
-    kicker: 'ILUSTRACIÓN · ANIMACIÓN 2D · VIDEOJUEGO · BIBLIA DE MUNDO',
-    title: 'Aphra',
-    meta: 'Universo narrativo de ciencia ficción · 2024',
-    lead: 'Universo desarrollado durante cuatro semestres junto a un equipo de cinco diseñadoras. La historia sigue a Sipto, un hongo paleontólogo capaz de ver recuerdos de fósiles, en un viaje por cinco civilizaciones, cada una con su propia lengua, mitología, fauna, arquitectura y filosofía.',
-    extra: '<p>El resultado: un universo completo expresado en cinco medios: animación 2D, animación 3D, videomapping, videojuego 2D y videojuego 3D.</p><p><strong>Mi rol:</strong> fui editora de la animación 2D, coprogramadora en los dos videojuegos, e ilustradora y apoyo creativo en el desarrollo del universo y la biblia de mundo.</p>',
-    quote: '“Lo más poderoso del diseño tiene capas que el usuario no ve: nadie leerá la biblia de mundo, pero la va a sentir.”',
-    imgs: [
-      ['aphra_1', 'Escenario 1 · Desierto y pirámide', '4/3', true],
-      ['aphra_2', 'Escenario 2 · Templo y sendero', '4/3', true],
-      ['aphra_3', 'Personaje / criatura abeja', '4/3', true]
-    ]
-  },
-  colitalia: {
-    kicker: 'MOODBOARD · EDITORIAL · PÓSTER',
-    title: 'Colombia × Italia',
-    meta: 'Dirección de arte editorial · Convocatoria de moda y diseño',
-    lead: 'Póster editorial de moodboard que conecta la moda y el diseño de Colombia e Italia. No son collages literales: cada capítulo tiene una frase conceptual, una imagen principal, imágenes secundarias, una textura o material y un recurso gráfico.',
-    chapters: [
-      ['01', 'Color colombiano × Forma italiana', 'Contraste entre la saturación cálida y tropical de Colombia y la geometría sobria y estructurada de Italia.'],
-      ['02', 'Tropicalismo × Milán', 'Vegetación exuberante y siluetas de alta costura en un mismo tablero visual.'],
-      ['03', 'Artesanía colombiana × Sastrería italiana', 'Fibras naturales, tejidos y técnicas manuales frente al corte preciso y los acabados de sastrería.'],
-      ['04', 'Medellín × Milán: dos ciudades, una silueta', 'Puentes visuales entre dos ciudades con identidad propia y una misma intención editorial.'],
-      ['05', 'Café: de Colombia a Italia', 'Del paisaje cafetero y las flores hasta el ritual urbano y la arquitectura clásica.'],
-      ['06', 'Hecho a mano × Diseñado para el futuro', 'Materialidad artesanal combinada con una mirada contemporánea y sostenible.']
-    ],
-    quote: '“Cada capítulo tiene una frase conceptual, una imagen principal, imágenes secundarias, una textura o material y un recurso gráfico.”',
-    imgs: [
-      ['col_italia_1', 'Tablero editorial 1', '16/9', true],
-      ['col_italia_2', 'Tablero editorial 2', '16/9', true]
+      ['aurorea_3', 'Título Aurorea y geometría', '16/10'],
+      ['aurorea_2', 'Textura de fondo', '4/3'],
+      ['aurorea_1', 'Resultado: mandalas y tramas', '4/3']
     ]
   },
   artemisa: {
+    year: '2023',
     kicker: 'MAYA · MODELADO ORGÁNICO · DIORAMA',
     title: 'Artemisa',
-    meta: 'Modelado 3D y diseño de personaje',
+    meta: 'Modelado 3D y diseño de personaje · 2023',
     lead: 'Diorama de un hada de la sabana, con unas alas frágiles pero un carácter fuerte y decidido a proteger a los que quiere. Trabajo realizado en Maya, con modelado orgánico desde cero de todos los elementos del espacio.',
     extra: '<p><strong>Proceso de creación:</strong> moodboard de inspiración, sketch base del personaje y hoja de vida del personaje antes de pasar al modelado orgánico del diorama.</p>',
     quote: '“Un personaje no empieza en el software: empieza en su carácter, su historia y su silueta.”',
     imgs: [
-      ['artemisa_1', 'Diorama 3D en Maya', '4/3', true],
-      ['artemisa_2', 'Proceso: moodboard, sketch y hoja de vida', '16/10', true]
+      ['artemisa_1', 'Diorama 3D en Maya', '4/3'],
+      ['artemisa_2', 'Proceso: moodboard, sketch y hoja de vida', '16/10']
     ]
   },
-  ilustracion: {
-    kicker: 'ANIMACIÓN 2D · ILUSTRACIÓN · CARTAS',
-    title: 'Ilustración y animación',
-    meta: 'Ejercicios de personaje, movimiento y composición',
-    lead: 'Selección de ejercicios de ilustración y animación 2D donde exploro movimiento, luces, sombras, diseño de personajes y estilos gráficos.',
-    subtabs: true,
-    quote: '“Cada pieza explora una obsesión distinta: el movimiento del entorno, la silueta de un auto o la geometría de una máscara.”',
+  parque: {
+    year: '2023',
+    kicker: 'ANIMACIÓN 2D · MOVIMIENTO · ENTORNO',
+    title: 'Juego en el parque',
+    meta: 'Ejercicio de animación 2D · 2023',
+    lead: 'Concepto de animación 2D en el que se trabajan luces, sombras, deformaciones, movimiento y cambios en el entorno dependiendo del movimiento del personaje.',
+    extra: '<p>Un ejercicio para entender cómo la animación transforma un espacio: el personaje no solo se mueve, también cambia la luz, la sombra y la percepción del lugar.</p>',
+    quote: '“El movimiento se siente real cuando el entorno también reacciona.”',
     imgs: [
-      ['ilust_parque', 'Juego en el parque · Animación 2D', '16/10', true],
-      ['ilust_autos', 'Autos personalizados · Ilustración', '16/9', true],
-      ['ilust_cartas', 'Cartas sobre máscaras · Ilustración', '16/9', true]
+      ['ilust_parque', 'Juego en el parque · Animación 2D', '16/9']
     ]
   },
-  miaushield: {
-    kicker: 'EMPAQUE · MARCA · BENCHMARK',
-    title: 'Miaushield',
-    meta: 'Identidad visual y etiqueta · Freelance (dic 2025 – feb 2026)',
-    lead: 'Desarrollé la identidad visual y el diseño de etiqueta para una marca de cuidado de mascotas (spray repelente anti-rasguños para gatos). Realicé un benchmark de categoría para definir un lenguaje visual diferenciador que transmitiera confianza, eficacia y cuidado.',
-    extra: '<p><strong>Resultado:</strong> una etiqueta limpia y premium en tonos lavanda que se diferencia del clásico rojo/verde de la competencia. <strong>La etiqueta diseñada salió al mercado.</strong></p>',
-    quote: '“El benchmark me dio los códigos de la categoría; la identidad me permitió romperlos con criterio.”',
+  autos: {
+    year: '2023',
+    kicker: 'ILUSTRACIÓN · SILUETAS · ESTILO',
+    title: 'Autos personalizados',
+    meta: 'Serie de ilustración · 2023',
+    lead: 'Serie de conceptos de diseño de autos que exploran estilos y siluetas, desde deportivos elegantes hasta americanos clásicos, desde mi visión estética y mi pasión por los automóviles.',
+    extra: '<p>Cada auto es una interpretación sobre proporción, carácter y movimiento estático: la personalidad del vehículo se cuenta desde la silueta y los detalles.</p>',
+    quote: '“Dibujar autos es dibujar carácter: una línea cambia por completo la actitud del vehículo.”',
     imgs: [
-      ['miau_1', 'Etiqueta final Miaushield', '16/10', true]
+      ['ilust_autos', 'Autos personalizados · Ilustración', '16/9']
     ]
   },
-  arcana: {
-    kicker: 'MARCA · MANUAL · LANDING · INTERFAZ',
-    title: 'Arcana',
-    meta: 'Marca e interfaz · Plataforma de acceso residencial (2026-1)',
-    lead: 'Diseñé la estrategia de marca, el logotipo, el manual de identidad, la landing page y la interfaz (app de residentes y dashboard web para vigilantes) de Arcana.',
-    extra: '<p>El sistema visual usa azul profundo y composiciones limpias para transmitir seguridad y control. Participé además en el desarrollo frontend académico con React y Vite.</p>',
-    quote: '“Una marca de seguridad residencial no tenía que verse fría: tenía que sentirse clara, moderna y en calma.”',
+  cartas: {
+    year: '2023',
+    kicker: 'ILUSTRACIÓN · MÁSCARAS · GEOMETRÍA',
+    title: 'Cartas sobre máscaras',
+    meta: 'Diseño de cartas · 2023',
+    lead: 'Dos cartas, el 4 y la K, de un mazo inspirado en máscaras tribales. Cada una interpreta cómo ubicaría las máscaras en el espacio y qué elementos usaría, a partir de una máscara guía de madera.',
+    extra: '<p>El proceso parte de una máscara de madera como referencia para crear elementos únicos: geometría, simetría y una paleta fría que da unidad al mazo.</p>',
+    quote: '“La geometría de una máscara se vuelve un sistema cuando entiendes cómo ocupar el espacio.”',
     imgs: [
-      ['arcana_1', 'Sistema de marca y aplicaciones', '16/10', true],
-      ['arcana_2', 'Dashboard e interfaz', '16/10', true],
-      ['arcana_3', 'Validación con residentes', '16/10', true],
-      ['arcana_4', 'Validación con vigilantes', '16/10', true]
+      ['ilust_cartas', 'Cartas sobre máscaras · Ilustración', '16/9']
     ]
-  }
-};
-
-(function(){
-  var modal = document.getElementById('caseModal');
-  var content = document.getElementById('caseContent');
-
-  function frameTag(key, cap, ar, contain){
-    return '<figure>' +
-      '<div class="case-frame' + (contain ? ' contain' : '') + '" style="--ar:' + ar + '" data-cap="' + cap + '">' +
-        '<div class="tape-top"></div>' +
-        '<div class="work-fallback"><b>' + cap + '</b></div>' +
-        '<img src="img_grafico/' + key + '" alt="' + cap + '" onerror="this.style.display=\'none\'">' +
-      '</div>' +
-      '<figcaption>' + cap + '</figcaption>' +
-    '</figure>';
-  }
-
-  function openCase(id){
-    var c = CASES[id];
-    if (!c) return;
-
-    var html = '<button class="case-close" type="button" aria-label="Cerrar">✕</button>';
-    html += '<div class="case-top-meta"><span>Portafolio · María Alejandra Palacios</span><span>' + c.meta + '</span></div>';
-    html += '<div class="case-hero"><span class="case-hero-kicker">' + c.kicker + '</span><h3 class="case-giant-title">' + c.title + '</h3><p class="case-subtitle">' + c.meta + '</p></div>';
-
-    html += '<div class="case-cols">' +
-      '<div class="case-body"><p>' + c.lead + '</p>' + (c.extra || '') + '</div>' +
-      '<div>' +
-        (c.palette ? ('<div class="palette-wrap"><div class="palette-title">Paleta de marca · clic para copiar HEX</div><div class="palette-row">' +
-          c.palette.map(function(p){ return '<button type="button" class="swatch" data-hex="' + p[0] + '"><i style="background:' + p[0] + '"></i>' + p[1] + ' · ' + p[0] + '</button>'; }).join('') +
-          '</div></div>') : '') +
-        (c.chapters ? ('<div class="palette-title">Los 6 capítulos</div><div class="chapter-tabs">' +
-          c.chapters.map(function(ch, i){ return '<button type="button" class="chap-btn" data-ch="' + i + '" aria-selected="' + (i===0?'true':'false') + '">' + ch[0] + ' · ' + ch[1] + '</button>'; }).join('') +
-          '</div><div class="chap-panel" id="chPanel"><h4>' + c.chapters[0][1] + '</h4><p>' + c.chapters[0][2] + '</p></div>') : '') +
-        (c.subtabs ? ('<div class="palette-title">Ejercicios</div><div class="subtabs">' +
-          '<button type="button" class="subtab-btn" data-target="0" aria-selected="true">Juego en el parque</button>' +
-          '<button type="button" class="subtab-btn" data-target="1" aria-selected="false">Autos personalizados</button>' +
-          '<button type="button" class="subtab-btn" data-target="2" aria-selected="false">Cartas sobre máscaras</button>' +
-          '</div><div class="chap-panel" id="ilustDesc"><h4>Juego en el parque</h4><p>Concepto de animación 2D en el que se trabajan luces, sombras, deformaciones, movimiento y cambios en el entorno dependiendo del movimiento del personaje.</p></div>') : '') +
-        (c.quote ? '<div class="case-hand-note">' + c.quote + '</div>' : '') +
-      '</div>' +
-    '</div>';
-
-    html += '<div class="case-gallery">';
-    c.imgs.forEach(function(im){ html += frameTag(im[0], im[1], im[2], im[3]); });
-    html += '</div>';
-
-    content.innerHTML = html;
-    modal.showModal();
-    content.scrollTop = 0;
-
-    content.querySelector('.case-close').addEventListener('click', function(){ modal.close(); });
-
-    content.querySelectorAll('.swatch').forEach(function(sw){
-      sw.addEventListener('click', function(){
-        try { if (navigator.clipboard) navigator.clipboard.writeText(sw.dataset.hex); } catch(e){}
-        var old = sw.innerHTML;
-        sw.textContent = '¡Copiado ' + sw.dataset.hex + '!';
-        setTimeout(function(){ sw.innerHTML = old; }, 1200);
-      });
-    });
-
-    content.querySelectorAll('.chap-btn').forEach(function(cb){
-      cb.addEventListener('click', function(){
-        var idx = Number(cb.dataset.ch);
-        content.querySelectorAll('.chap-btn').forEach(function(x){ x.setAttribute('aria-selected', x === cb ? 'true' : 'false'); });
-        var panel = content.querySelector('#chPanel');
-        if (panel) panel.innerHTML = '<h4>' + c.chapters[idx][1] + '</h4><p>' + c.chapters[idx][2] + '</p>';
-      });
-    });
-
-    if (c.subtabs){
-      var subs = [
-        ['Juego en el parque', 'Concepto de animación 2D en el que se trabajan luces, sombras, deformaciones, movimiento y cambios en el entorno dependiendo del movimiento del personaje.'],
-        ['Autos personalizados', 'Serie de conceptos de diseño de autos que exploran estilos y siluetas, desde deportivos elegantes hasta americanos clásicos, desde mi visión estética y mi pasión por los automóviles.'],
-        ['Cartas sobre máscaras', 'Dos cartas, el 4 y la K, de un mazo inspirado en máscaras tribales. Cada una interpreta cómo ubicaría las máscaras en el espacio y qué elementos usaría, a partir de una máscara guía de madera.']
-      ];
-      content.querySelectorAll('.subtab-btn').forEach(function(sb){
-        sb.addEventListener('click', function(){
-          var i = Number(sb.dataset.target);
-          content.querySelectorAll('.subtab-btn').forEach(function(x){ x.setAttribute('aria-selected', x === sb ? 'true' : 'false'); });
-          var d = content.querySelector('#ilustDesc');
-          if (d) d.innerHTML = '<h4>' + subs[i][0] + '</h4><p>' + subs[i][1] + '</p>';
-        });
-      });
-    }
-
-    content.querySelectorAll('.case-frame').forEach(function(fr){
-      fr.addEventListener('click', function(){
-        var img = fr.querySelector('img');
-        if (!img || img.style.display === 'none') return;
-        openLightbox(img.currentSrc || img.src, fr.dataset.cap || '');
-      });
-    });
-  }
-
-  document.querySelectorAll('.open-case, [data-open-case]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var id = btn.dataset.case || btn.dataset.openCase;
-      openCase(id);
-    });
-  });
-
-  modal.addEventListener('click', function(e){ if (e.target === modal) modal.close(); });
-})();
-
-/* Lightbox */
-var openLightbox = (function(){
-  var lb = document.getElementById('lb');
-  var lbImg = lb.querySelector('img');
-  var lbCap = lb.querySelector('p');
-  lb.querySelector('button').addEventListener('click', function(){ lb.close(); });
-  lb.addEventListener('click', function(e){ if (e.target === lb) lb.close(); });
-  return function(src, cap){
-    if (!src) return;
-    lbImg.src = src;
-    lbCap.textContent = cap || '';
-    lb.showModal();
-  };
-})();
-</script>
-</body>
-</html>
+  },
+  aphra: {
+    year: '2024',
+    kicker: 'ILUSTRACIÓN · ANIMACIÓN 2D · VIDEOJUEGO · BIBLIA DE MUNDO',
+    title: 'Aphra',
+    meta: 'Universo narr
