@@ -4,6 +4,7 @@ import base64
 import os
 import re
 import glob
+import unicodedata
 
 st.set_page_config(
     page_title="María Alejandra Palacios · Portafolio Diseño Gráfico",
@@ -12,28 +13,34 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
+# Forzar pantalla completa y evitar cortes en móvil
 st.markdown("""
     <style>
-        header {visibility: hidden;}
-        #MainMenu {visibility: hidden;}
-        footer {visibility: hidden;}
+        header, #MainMenu, footer { visibility: hidden !important; }
+        html, body, .stApp, [data-testid="stAppViewContainer"],
+        [data-testid="stVerticalBlock"], [data-testid="stVerticalBlockBorderWrapper"],
         .block-container {
+            width: 100% !important;
+            max-width: 100% !important;
             padding: 0 !important;
             margin: 0 !important;
-            max-width: 100% !important;
+            overflow-x: hidden !important;
         }
         iframe {
-            border: none;
-            width: 100%;
-            height: 100vh;
+            width: 100% !important;
+            min-width: 0 !important;
+            display: block !important;
+            border: none !important;
+            height: 100vh !important;
+            height: 100dvh !important;
         }
     </style>
 """, unsafe_allow_html=True)
 
-CARPETA_IMGS = "img_grafico"
 CARPETAS_BUSQUEDA = ["img_grafico", "img", ".", "images"]
 
 MAPA_IMAGENES = {
+    # Retrato
     "retrato": "68c0c715-60b8-4ca0-8bb4-819789b368eb.jpeg",
 
     # Colombia x Italia (2)
@@ -52,7 +59,7 @@ MAPA_IMAGENES = {
 
     # A Blue Moon (2)
     "ablue_1": "IMG_7014.jpeg",
-    "ablue_2": "IMG_7015.jpeg",  # cambia si tu 2ª foto tiene otro nombre
+    "ablue_2": "IMG_7015.jpeg",
 
     # Ilustración y animación (3)
     "ilust_cartas": "IMG_7026.jpeg",
@@ -63,68 +70,78 @@ MAPA_IMAGENES = {
     "artemisa_1": "IMG_7029.jpeg",
     "artemisa_2": "IMG_7032.jpeg",
 
-    # Miaushield y Arcana
-    "miau_1": "IMG_7002.jpeg",
+    # Miaushield (1)
+    "miau_1": "IMG_7001.jpeg",
+
+    # Arcana (4)
     "arcana_1": "IMG_6990.jpeg",
     "arcana_2": "IMG_6991.jpeg",
+    "arcana_3": "IMG_6992.jpeg",
+    "arcana_4": "IMG_6994.jpeg",
 }
 
-def buscar_retrato():
-    """Busca la foto de perfil en múltiples carpetas y con múltiples nombres posibles."""
-    preferidos = [
-        "68c0c715-60b8-4ca0-8bb4-819789b368eb.jpeg",
-        "68c0c715-60b8-4ca0-8bb4-819789b368eb.jpg",
-        "68c0c715-60b8-4ca0-8bb4-819789b368eb.png",
-        "retrato.jpeg", "retrato.jpg", "retrato.png",
-        "perfil.jpeg", "perfil.jpg", "perfil.png",
-        "foto.jpeg", "foto.jpg", "foto.png",
-        "IMG_7000.jpeg", "IMG_7000.jpg"
-    ]
+def norm(texto):
+    """Minúsculas, sin tildes, sin espacios ni signos. Ideal para iPhone/macOS."""
+    texto = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]+", "", texto.lower())
+
+def listar_imagenes():
+    vistas = set()
+    archivos = []
     for carpeta in CARPETAS_BUSQUEDA:
         if not os.path.isdir(carpeta):
             continue
-        # 1. Nombres exactos preferidos
-        for nom in preferidos:
-            ruta = os.path.join(carpeta, nom)
-            if os.path.exists(ruta):
-                return ruta
-        # 2. Coincidencias por patrón (retrato, perfil, foto, 68c0c715...)
-        for patron in ["*68c0c715*", "*retrato*", "*Retrato*", "*perfil*", "*Perfil*", "*foto*", "*Foto*"]:
-            matches = glob.glob(os.path.join(carpeta, patron))
-            for m in matches:
-                if m.lower().endswith((".jpeg", ".jpg", ".png", ".webp")):
-                    return m
+        for nombre in os.listdir(carpeta):
+            if not nombre.lower().endswith((".jpeg", ".jpg", ".png", ".webp")):
+                continue
+            ruta = os.path.join(carpeta, nombre)
+            if ruta not in vistas:
+                vistas.add(ruta)
+                archivos.append(ruta)
+    return archivos
+
+def buscar_retrato(archivos):
+    for ruta in archivos:
+        base = os.path.basename(ruta)
+        n = norm(os.path.splitext(base)[0])
+        if ("68c0c715" in n or "retrato" in n or "perfil" in n
+                or n in ("foto", "avatar", "yo", "maria", "mariaalejandra")):
+            return ruta
     return None
 
-def resolver_archivo(nombre, clave=""):
+def resolver_archivo(nombre, clave, archivos):
     if clave == "retrato":
-        r = buscar_retrato()
+        r = buscar_retrato(archivos)
         if r:
             return r
 
     if not nombre:
         return None
-    candidatos = [nombre]
-    if " " in nombre:
-        candidatos.append(nombre.replace(" ", "_"))
-    if "_" in nombre:
-        candidatos.append(nombre.replace("_", " "))
-    base, ext = os.path.splitext(nombre)
-    if not ext:
-        for e in [".jpeg", ".jpg", ".png", ".JPG", ".PNG"]:
-            candidatos.append(base + e)
 
-    for carpeta in CARPETAS_BUSQUEDA:
-        if not os.path.isdir(carpeta):
-            continue
-        for cand in candidatos:
-            ruta = os.path.join(carpeta, cand)
-            if os.path.exists(ruta):
+    objetivo = norm(nombre)
+    objetivo_sin_ext = norm(os.path.splitext(nombre)[0])
+
+    # 1) Coincidencia exacta normalizada (resuelve tildes NFD, espacios, guiones)
+    for ruta in archivos:
+        base = os.path.basename(ruta)
+        if norm(base) == objetivo or norm(os.path.splitext(base)[0]) == objetivo_sin_ext:
+            return ruta
+
+    # 2) Caso especial Colombia × Italia: cualquier archivo que contenga "disenosintitulo" y termine en 1 o 2
+    if clave.startswith("col_italia"):
+        numero = clave[-1]
+        for ruta in archivos:
+            base_norm = norm(os.path.splitext(os.path.basename(ruta))[0])
+            if ("disenosintitulo" in base_norm or "sintitulo" in base_norm) and base_norm.endswith(numero):
                 return ruta
-        # Búsqueda flexible sin distinguir mayúsculas
-        for f in os.listdir(carpeta):
-            if f.lower() == nombre.lower() or f.lower().replace(" ", "_") == nombre.lower().replace(" ", "_"):
-                return os.path.join(carpeta, f)
+
+    # 3) Coincidencia flexible por contenido
+    for ruta in archivos:
+        base_norm = norm(os.path.splitext(os.path.basename(ruta))[0])
+        if objetivo_sin_ext and len(base_norm) > 3:
+            if objetivo_sin_ext in base_norm or base_norm in objetivo_sin_ext:
+                return ruta
+
     return None
 
 def get_base64_image(image_path):
@@ -143,10 +160,12 @@ def procesar_html(archivo_html):
     with open(archivo_html, "r", encoding="utf-8") as file:
         html_content = file.read()
 
+    archivos = listar_imagenes()
+
     def reemplazar_imagen(match):
         clave = match.group(1)
         nombre_archivo = MAPA_IMAGENES.get(clave, "")
-        ruta = resolver_archivo(nombre_archivo, clave)
+        ruta = resolver_archivo(nombre_archivo, clave, archivos)
         if ruta:
             b64 = get_base64_image(ruta)
             return f'src="{b64}"'
@@ -157,6 +176,6 @@ def procesar_html(archivo_html):
 
 if os.path.exists("index_grafico.html"):
     html_final = procesar_html("index_grafico.html")
-    components.html(html_final, height=6800, scrolling=True)
+    components.html(html_final, height=900, scrolling=True)
 else:
     st.error("❌ No se encontró index_grafico.html en esta carpeta.")
