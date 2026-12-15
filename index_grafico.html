@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>María Alejandra Palacios · Portafolio Diseño Gráfico</title>
+<title>María Alejandra Palacios Anaya · Portafolio Diseño Gráfico</title>
 <meta name="description" content="Portafolio de Diseño Gráfico de María Alejandra Palacios Anaya: identidad visual, diseño editorial, ilustración, animación 2D y modelado 3D.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23D98BA8'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='900' font-style='italic' text-anchor='middle' fill='%231E1B1A'>M</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -95,7 +95,7 @@ img{max-width:100%;display:block}
 /* Barra superior */
 header.topbar{
   position:fixed;top:12px;left:50%;transform:translateX(-50%);
-  width:calc(100% - 24px);max-width:940px;z-index:50;
+  width:calc(100% - 24px);max-width:980px;z-index:50;
   background:color-mix(in srgb,var(--paper) 92%,transparent);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border:1px solid var(--line);border-radius:999px;
@@ -107,8 +107,8 @@ header.topbar{
   gap:10px;padding:8px 12px 8px 16px;width:100%;
 }
 .brand{
-  font-family:"Space Mono",monospace;font-size:12px;font-weight:700;
-  text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;flex:0 0 auto;
+  font-family:"Space Mono",monospace;font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;flex:0 0 auto;
 }
 .nav-links{
   display:flex;align-items:center;gap:6px;
@@ -140,7 +140,7 @@ header.topbar{
   font-family:"Space Mono",monospace;font-size:11.5px;text-transform:uppercase;
   letter-spacing:.08em;color:var(--ink-soft);margin-bottom:24px;
 }
-.hero-stage{position:relative;min-height:520px;display:grid;grid-template-columns:1fr 1.05fr .85fr;align-items:center}
+.hero-stage{position:relative;min-height:560px;display:grid;grid-template-columns:1fr 1.05fr .85fr;align-items:center}
 .hero-note-left{
   position:relative;z-index:4;font-family:"Kalam",cursive;
   font-size:clamp(20px,2.3vw,27px);line-height:1.25;transform:rotate(-3deg);max-width:240px;color:var(--ink);
@@ -151,12 +151,17 @@ header.topbar{
 }
 .hero-bubble-wrap{position:relative;grid-column:1 / -1;text-align:center;z-index:1;pointer-events:none;margin-top:-12px}
 .hero-bubble{
-  font-family:"Shrikhand",cursive;font-size:clamp(76px,15.5vw,188px);
-  color:var(--pink-bubble);line-height:.84;letter-spacing:-.01em;white-space:nowrap;user-select:none;
+  font-family:"Shrikhand",cursive;
+  font-size:clamp(52px,10.5vw,132px);
+  color:var(--pink-bubble);
+  line-height:.86;
+  letter-spacing:-.01em;
+  white-space:nowrap;
+  user-select:none;
 }
-.hero-bubble .line2{display:block;margin-top:-.08em}
+.hero-bubble .line2{display:block;margin-top:-.05em}
 .hero-subnote{
-  position:absolute;top:-22px;left:50%;transform:translateX(-58%) rotate(-2deg);
+  position:absolute;top:-26px;left:50%;transform:translateX(-58%) rotate(-2deg);
   font-family:"Kalam",cursive;font-size:clamp(18px,2vw,24px);color:var(--ink);white-space:nowrap;
 }
 .hero-right-note{
@@ -164,8 +169,8 @@ header.topbar{
   font-size:clamp(17px,1.9vw,22px);line-height:1.25;transform:rotate(3deg);max-width:230px;text-align:left;color:var(--ink);
 }
 .hero-cutout{
-  position:relative;z-index:3;width:clamp(220px,28vw,330px);aspect-ratio:4/5;
-  margin:-30px auto -30px;background:#EADFD3;border:7px solid var(--card);
+  position:relative;z-index:3;width:clamp(220px,27vw,320px);aspect-ratio:4/5;
+  margin:-28px auto -28px;background:#EADFD3;border:7px solid var(--card);
   box-shadow:var(--shadow-photo);transform:rotate(-1.5deg);overflow:hidden;
 }
 .hero-cutout-fallback{
@@ -245,7 +250,7 @@ section{padding:74px 0;border-bottom:1px solid var(--line);position:relative}
 .skill-tape h3{font-family:"Instrument Serif",serif;font-size:26px;margin-bottom:8px}
 .skill-tape p{font-size:15px;margin:0;color:var(--ink-soft)}
 
-/* ---------- LÍNEA DE TIEMPO INTERACTIVA ---------- */
+/* Línea de tiempo */
 .timeline-scrubber{
   position:sticky;top:76px;z-index:30;
   background:color-mix(in srgb,var(--card) 94%,transparent);
@@ -371,7 +376,6 @@ section{padding:74px 0;border-bottom:1px solid var(--line);position:relative}
 }
 .tl-open:hover{transform:scale(1.04);background:var(--pink-deep)}
 
-/* Notas de crecimiento entre años */
 .tl-growth-note{
   position:relative;z-index:4;
   display:flex;justify-content:center;margin:8px 0 42px;
@@ -462,7 +466,6 @@ dialog.case-modal::backdrop{background:rgba(14,10,12,.86);backdrop-filter:blur(6
   text-align:center;margin-top:10px;color:var(--ink-soft);
 }
 
-/* Navegación entre hitos dentro del modal */
 .case-nav{
   display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   margin-top:26px;padding-top:18px;border-top:1px dashed var(--line);
@@ -532,7 +535,7 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
   .hero-stage{grid-template-columns:1fr;min-height:auto;gap:18px}
   .hero-note-left{max-width:none;text-align:center;transform:rotate(-1.5deg);margin:0 auto}
   .hero-right-note{position:static;max-width:none;text-align:center;transform:none;margin:0 auto}
-  .hero-bubble{white-space:normal;font-size:clamp(60px,17vw,104px)}
+  .hero-bubble{white-space:normal;font-size:clamp(42px,13vw,82px)}
   .hero-subnote{position:static;display:block;transform:none;margin-bottom:8px}
   .hero-cutout{margin:0 auto}
   .tour-grid,.case-cols,.wrap-grid{grid-template-columns:1fr}
@@ -569,7 +572,7 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
   .hero-stage{gap:14px}
   .hero-note-left{font-size:19px}
   .hero-right-note{font-size:17px}
-  .hero-bubble{font-size:clamp(46px,18vw,84px);white-space:normal}
+  .hero-bubble{font-size:clamp(36px,11.5vw,64px);white-space:normal}
   .hero-cutout{width:min(74vw,260px)}
   .hero-bottom{gap:12px}
   .hero-lead{font-size:16px}
@@ -596,7 +599,7 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
 
 <header class="topbar" aria-label="Navegación">
   <div class="topbar-in">
-    <span class="brand">M. Palacios · Editorial</span>
+    <span class="brand">María Alejandra Palacios Anaya</span>
     <nav class="nav-links" aria-label="Secciones">
       <a href="#tour">Sobre mí</a>
       <a href="#skills">Habilidades</a>
@@ -631,14 +634,14 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
       <div class="hero-bubble-wrap" aria-hidden="true">
         <div class="hero-subnote">Esta soy yo:</div>
         <div class="hero-bubble">
-          MARÍA
-          <span class="line2">PALACIOS</span>
+          MARÍA ALEJANDRA
+          <span class="line2">PALACIOS ANAYA</span>
         </div>
       </div>
 
       <div class="hero-cutout">
         <div class="hero-cutout-fallback" aria-hidden="true">MP</div>
-        <img src="img_grafico/retrato" alt="Retrato de María Alejandra Palacios" onerror="this.style.display='none'">
+        <img src="img_grafico/retrato" alt="Retrato de María Alejandra Palacios Anaya" onerror="this.style.display='none'">
         <svg class="star-badge" viewBox="0 0 64 64" aria-hidden="true">
           <path d="M32 2 L39 23 L62 24 L43 37 L50 59 L32 45 L14 59 L21 37 L2 24 L25 23 Z" fill="#FAF7F2" stroke="#1C1917" stroke-width="2.5"/>
         </svg>
@@ -674,7 +677,7 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
 
     <div class="tour-grid">
       <div class="tour-note">
-        <p><strong>Diseñadora Interactiva</strong> de la Universidad EAFIT, con énfasis en Diseño para el Servicio y la Experiencia. Graduada en junio de 2026.</p>
+        <p><strong>María Alejandra Palacios Anaya</strong> es Diseñadora Interactiva de la Universidad EAFIT, con énfasis en Diseño para el Servicio y la Experiencia. Graduada en junio de 2026.</p>
         <p>Me interesa el diseño que se siente más de lo que se nota: marcas con criterio, libros que se leen sin esfuerzo y universos visuales con una lógica detrás.</p>
         <p>Una etiqueta diseñada por mí salió al mercado, y he trabajado marcas y piezas para clientes como <strong>Miaushield</strong> y <strong>A Blue Moon</strong>. Mi trabajo va de la identidad y la ilustración a la animación 2D, el modelado 3D y la interfaz digital.</p>
 
@@ -1160,28 +1163,18 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
   });
 
   function updateScrubber(){
-    var activeIdx = 0;
-    var marker = window.pageYOffset + 200;
-    years.forEach(function(y, i){
-      var first = document.querySelector('.tl-item[data-year="' + y + '"]');
-      if (first && (first.offsetTop + first.offsetParent.offsetTop) <= marker) {
-        activeIdx = i;
-      }
-    });
-    // Fallback usando bounding rect para iframe
     var best = 0;
     years.forEach(function(y, i){
       var first = document.querySelector('.tl-item[data-year="' + y + '"]');
       if (first && first.getBoundingClientRect().top <= 190) best = i;
     });
-    activeIdx = best;
 
     btns.forEach(function(b, i){
-      b.classList.toggle('active', i === activeIdx);
+      b.classList.toggle('active', i === best);
     });
-    var pct = years.length > 1 ? (activeIdx / (years.length - 1)) * 100 : 0;
+    var pct = years.length > 1 ? (best / (years.length - 1)) * 100 : 0;
     fill.style.width = pct + '%';
-    label.textContent = years[activeIdx] + ' · ' + stageNames[years[activeIdx]];
+    label.textContent = years[best] + ' · ' + stageNames[years[best]];
   }
 
   var ticking = false;
@@ -1298,4 +1291,181 @@ var CASES = {
     year: '2024',
     kicker: 'ILUSTRACIÓN · ANIMACIÓN 2D · VIDEOJUEGO · BIBLIA DE MUNDO',
     title: 'Aphra',
-    meta: 'Universo narr
+    meta: 'Universo narrativo de ciencia ficción · 2024',
+    lead: 'Universo desarrollado durante cuatro semestres junto a un equipo de cinco diseñadoras. La historia sigue a Sipto, un hongo paleontólogo capaz de ver recuerdos de fósiles, en un viaje por cinco civilizaciones, cada una con su propia lengua, mitología, fauna, arquitectura y filosofía.',
+    extra: '<p>El resultado: un universo completo expresado en cinco medios: animación 2D, animación 3D, videomapping, videojuego 2D y videojuego 3D.</p><p><strong>Mi rol:</strong> fui editora de la animación 2D, coprogramadora en los dos videojuegos, e ilustradora y apoyo creativo en el desarrollo del universo y la biblia de mundo.</p>',
+    quote: '“Lo más poderoso del diseño tiene capas que el usuario no ve: nadie leerá la biblia de mundo, pero la va a sentir.”',
+    imgs: [
+      ['aphra_1', 'Escenario 1 · Desierto y pirámide', '4/3'],
+      ['aphra_2', 'Escenario 2 · Templo y sendero', '4/3'],
+      ['aphra_3', 'Personaje / criatura abeja', '4/3']
+    ]
+  },
+  miaushield: {
+    year: '2025–2026',
+    kicker: 'EMPAQUE · MARCA · BENCHMARK',
+    title: 'Miaushield',
+    meta: 'Identidad visual y etiqueta · Freelance (dic 2025 – feb 2026)',
+    lead: 'Desarrollé la identidad visual y el diseño de etiqueta para una marca de cuidado de mascotas (spray repelente anti-rasguños para gatos). Realicé un benchmark de categoría para definir un lenguaje visual diferenciador que transmitiera confianza, eficacia y cuidado.',
+    extra: '<p><strong>Resultado:</strong> una etiqueta limpia y premium en tonos lavanda que se diferencia del clásico rojo/verde de la competencia. <strong>La etiqueta diseñada salió al mercado.</strong></p>',
+    quote: '“El benchmark me dio los códigos de la categoría; la identidad me permitió romperlos con criterio.”',
+    imgs: [
+      ['miau_1', 'Etiqueta final Miaushield', '16/10']
+    ]
+  },
+  colitalia: {
+    year: '2026',
+    kicker: 'MOODBOARD · EDITORIAL · PÓSTER',
+    title: 'Colombia × Italia',
+    meta: 'Dirección de arte editorial · Convocatoria de moda y diseño · 2026',
+    lead: 'Póster editorial de moodboard que conecta la moda y el diseño de Colombia e Italia. No son collages literales: cada capítulo tiene una frase conceptual, una imagen principal, imágenes secundarias, una textura o material y un recurso gráfico.',
+    chapters: [
+      ['01', 'Color colombiano × Forma italiana', 'Contraste entre la saturación cálida y tropical de Colombia y la geometría sobria y estructurada de Italia.'],
+      ['02', 'Tropicalismo × Milán', 'Vegetación exuberante y siluetas de alta costura en un mismo tablero visual.'],
+      ['03', 'Artesanía colombiana × Sastrería italiana', 'Fibras naturales, tejidos y técnicas manuales frente al corte preciso y los acabados de sastrería.'],
+      ['04', 'Medellín × Milán: dos ciudades, una silueta', 'Puentes visuales entre dos ciudades con identidad propia y una misma intención editorial.'],
+      ['05', 'Café: de Colombia a Italia', 'Del paisaje cafetero y las flores hasta el ritual urbano y la arquitectura clásica.'],
+      ['06', 'Hecho a mano × Diseñado para el futuro', 'Materialidad artesanal combinada con una mirada contemporánea y sostenible.']
+    ],
+    quote: '“Cada capítulo tiene una frase conceptual, una imagen principal, imágenes secundarias, una textura o material y un recurso gráfico.”',
+    imgs: [
+      ['col_italia_1', 'Tablero editorial 1', '16/9'],
+      ['col_italia_2', 'Tablero editorial 2', '16/9']
+    ]
+  },
+  arcana: {
+    year: '2026',
+    kicker: 'MARCA · MANUAL · LANDING · INTERFAZ',
+    title: 'Arcana',
+    meta: 'Marca e interfaz · Plataforma de acceso residencial (2026-1)',
+    lead: 'Diseñé la estrategia de marca, el logotipo, el manual de identidad, la landing page y la interfaz (app de residentes y dashboard web para vigilantes) de Arcana.',
+    extra: '<p>El sistema visual usa azul profundo y composiciones limpias para transmitir seguridad y control. Participé además en el desarrollo frontend académico con React y Vite.</p>',
+    quote: '“Una marca de seguridad residencial no tenía que verse fría: tenía que sentirse clara, moderna y en calma.”',
+    imgs: [
+      ['arcana_1', 'Sistema de marca y aplicaciones', '16/10'],
+      ['arcana_2', 'Dashboard e interfaz', '16/10'],
+      ['arcana_3', 'Validación con residentes', '16/10'],
+      ['arcana_4', 'Validación con vigilantes', '16/10']
+    ]
+  }
+};
+
+(function(){
+  var modal = document.getElementById('caseModal');
+  var content = document.getElementById('caseContent');
+
+  function frameTag(key, cap, ar){
+    return '<figure>' +
+      '<div class="case-frame" style="--ar:' + ar + '" data-cap="' + cap + '">' +
+        '<div class="tape-top"></div>' +
+        '<div class="work-fallback">' + cap + '</div>' +
+        '<img src="img_grafico/' + key + '" alt="' + cap + '" onerror="this.style.display=\'none\'">' +
+      '</div>' +
+      '<figcaption>' + cap + '</figcaption>' +
+    '</figure>';
+  }
+
+  function openCase(id){
+    var c = CASES[id];
+    if (!c) return;
+
+    var idx = TIMELINE_ORDER.indexOf(id);
+    var prevId = idx > 0 ? TIMELINE_ORDER[idx - 1] : null;
+    var nextId = idx >= 0 && idx < TIMELINE_ORDER.length - 1 ? TIMELINE_ORDER[idx + 1] : null;
+
+    var html = '<button class="case-close" type="button" aria-label="Cerrar">✕</button>';
+    html += '<div class="case-top-meta"><span>María Alejandra Palacios Anaya · ' + c.year + '</span><span>' + c.meta + '</span></div>';
+    html += '<div class="case-hero"><span class="case-hero-kicker">' + c.kicker + '</span><h3 class="case-giant-title">' + c.title + '</h3><p class="case-subtitle">' + c.meta + '</p></div>';
+
+    html += '<div class="case-cols">' +
+      '<div class="case-body"><p>' + c.lead + '</p>' + (c.extra || '') + '</div>' +
+      '<div>' +
+        (c.palette ? ('<div class="palette-wrap"><div class="palette-title">Paleta de marca · clic para copiar HEX</div><div class="palette-row">' +
+          c.palette.map(function(p){ return '<button type="button" class="swatch" data-hex="' + p[0] + '"><i style="background:' + p[0] + '"></i>' + p[1] + ' · ' + p[0] + '</button>'; }).join('') +
+          '</div></div>') : '') +
+        (c.chapters ? ('<div class="palette-title">Los 6 capítulos</div><div class="chapter-tabs">' +
+          c.chapters.map(function(ch, i){ return '<button type="button" class="chap-btn" data-ch="' + i + '" aria-selected="' + (i===0?'true':'false') + '">' + ch[0] + ' · ' + ch[1] + '</button>'; }).join('') +
+          '</div><div class="chap-panel" id="chPanel"><h4>' + c.chapters[0][1] + '</h4><p>' + c.chapters[0][2] + '</p></div>') : '') +
+        (c.quote ? '<div class="case-hand-note">' + c.quote + '</div>' : '') +
+      '</div>' +
+    '</div>';
+
+    html += '<div class="case-gallery">';
+    c.imgs.forEach(function(im){ html += frameTag(im[0], im[1], im[2]); });
+    html += '</div>';
+
+    html += '<div class="case-nav">' +
+      '<button type="button" id="navPrev"' + (prevId ? ' data-go="' + prevId + '"' : ' disabled') + '>← Hito anterior</button>' +
+      '<button type="button" id="navNext"' + (nextId ? ' data-go="' + nextId + '"' : ' disabled') + '>Siguiente hito →</button>' +
+    '</div>';
+
+    content.innerHTML = html;
+    modal.showModal();
+    content.scrollTop = 0;
+
+    content.querySelector('.case-close').addEventListener('click', function(){ modal.close(); });
+
+    content.querySelectorAll('.swatch').forEach(function(sw){
+      sw.addEventListener('click', function(){
+        try { if (navigator.clipboard) navigator.clipboard.writeText(sw.dataset.hex); } catch(e){}
+        var old = sw.innerHTML;
+        sw.textContent = '¡Copiado ' + sw.dataset.hex + '!';
+        setTimeout(function(){ sw.innerHTML = old; }, 1200);
+      });
+    });
+
+    content.querySelectorAll('.chap-btn').forEach(function(cb){
+      cb.addEventListener('click', function(){
+        var i = Number(cb.dataset.ch);
+        content.querySelectorAll('.chap-btn').forEach(function(x){ x.setAttribute('aria-selected', x === cb ? 'true' : 'false'); });
+        var panel = content.querySelector('#chPanel');
+        if (panel) panel.innerHTML = '<h4>' + c.chapters[i][1] + '</h4><p>' + c.chapters[i][2] + '</p>';
+      });
+    });
+
+    content.querySelectorAll('.case-frame').forEach(function(fr){
+      fr.addEventListener('click', function(){
+        var img = fr.querySelector('img');
+        if (!img || img.style.display === 'none') return;
+        openLightbox(img.currentSrc || img.src, fr.dataset.cap || '');
+      });
+    });
+
+    var navPrev = content.querySelector('#navPrev');
+    var navNext = content.querySelector('#navNext');
+    if (navPrev && navPrev.dataset.go) {
+      navPrev.addEventListener('click', function(){ openCase(navPrev.dataset.go); });
+    }
+    if (navNext && navNext.dataset.go) {
+      navNext.addEventListener('click', function(){ openCase(navNext.dataset.go); });
+    }
+  }
+
+  document.querySelectorAll('.tl-card, .tl-open, [data-open-case]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.stopPropagation();
+      var id = el.dataset.case || el.dataset.openCase;
+      if (id) openCase(id);
+    });
+  });
+
+  modal.addEventListener('click', function(e){ if (e.target === modal) modal.close(); });
+})();
+
+/* Lightbox */
+var openLightbox = (function(){
+  var lb = document.getElementById('lb');
+  var lbImg = lb.querySelector('img');
+  var lbCap = lb.querySelector('p');
+  lb.querySelector('button').addEventListener('click', function(){ lb.close(); });
+  lb.addEventListener('click', function(e){ if (e.target === lb) lb.close(); });
+  return function(src, cap){
+    if (!src) return;
+    lbImg.src = src;
+    lbCap.textContent = cap || '';
+    lb.showModal();
+  };
+})();
+</script>
+</body>
+</html>
