@@ -3,7 +3,6 @@ import streamlit.components.v1 as components
 import base64
 import os
 import re
-import glob
 import unicodedata
 
 st.set_page_config(
@@ -57,9 +56,17 @@ MAPA_IMAGENES = {
     "aurorea_2": "IMG_7022.jpeg",
     "aurorea_3": "IMG 7023.jpeg",
 
-    # A Blue Moon (2)
+    # A Blue Moon · base (2)
     "ablue_1": "IMG_7014.jpeg",
     "ablue_2": "IMG_7015.jpeg",
+
+    # A Blue Moon · propuesta de contenido (6)
+    "ablue_historia1": "historia1.png",
+    "ablue_historia2": "historia2.png",
+    "ablue_historia3": "historia3.png",
+    "ablue_post1": "post1.png",
+    "ablue_post2": "post2.png",
+    "ablue_post3": "post3.png",
 
     # Ilustración y animación (3)
     "ilust_cartas": "IMG_7026.jpeg",
@@ -127,7 +134,7 @@ def resolver_archivo(nombre, clave, archivos):
         if norm(base) == objetivo or norm(os.path.splitext(base)[0]) == objetivo_sin_ext:
             return ruta
 
-    # 2) Caso especial Colombia × Italia: cualquier archivo que contenga "disenosintitulo" y termine en 1 o 2
+    # 2) Caso especial Colombia × Italia
     if clave.startswith("col_italia"):
         numero = clave[-1]
         for ruta in archivos:
