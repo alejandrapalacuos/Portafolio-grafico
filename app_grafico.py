@@ -49,7 +49,7 @@ MAPA_IMAGENES = {
     "aurorea_2": "IMG_7022.jpeg",
     "aurorea_3": "IMG 7023.jpeg",
     "ablue_1": "IMG_7014.jpeg",
-    "ablue_2": "IMG_7015.jpeg",
+    "ablue_2": "IMG_7166.jpeg",
     "ablue_historia1": "historia1.png",
     "ablue_historia2": "historia2.png",
     "ablue_historia3": "historia3.png",
