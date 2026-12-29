@@ -1206,11 +1206,11 @@ var TIMELINE_ORDER = ['ablue','aurorea','artemisa','parque','autos','cartas','ap
 var CASES = {
   ablue: {
     year: '2022',
-    kicker: 'MARCA · LOGOTIPO · PALETA · REDES SOCIALES',
+    kicker: 'MARCA · LOGOTIPO · PALETA · CONTENIDO PARA REDES',
     title: 'A Blue Moon',
-    meta: 'Identidad de marca para una joyería · 2022',
+    meta: 'Identidad de marca y propuesta de contenido · 2022',
     lead: 'A Blue Moon es una joyería fundada por una mujer extrovertida, cálida y llena de personalidad. El reto no era solo crear una marca bonita: era encontrar el equilibrio entre la elegancia sobria que proyectara valor y confianza, y la calidez genuina de la persona detrás de cada pieza.',
-    extra: '<p>Empecé entendiendo a la fundadora: su personalidad, sus referentes y el cliente al que quería llegar. De ahí salieron los pilares de la marca (<strong>elegancia, minimalismo y calidez</strong>) y desde ellos tomé cada decisión visual.</p>',
+    extra: '<p>Empecé entendiendo a la fundadora: su personalidad, sus referentes y el cliente al que quería llegar. De ahí salieron los pilares de la marca (<strong>elegancia, minimalismo y calidez</strong>) y desde ellos tomé cada decisión visual.</p><p>Además de la identidad, desarrollé una <strong>propuesta de contenido mensual</strong> para redes: concepto, calendario, posts e historias con copy y hashtags, alineados con el tono cercano y cálido de la marca.</p>',
     palette: [
       ['#EEF7FC', 'Cielo base'],
       ['#CDE7FA', 'Azul luna'],
@@ -1219,9 +1219,23 @@ var CASES = {
       ['#173B94', 'Azul profundo']
     ],
     quote: '“Diseñar para alguien que conoces bien es un ejercicio de disciplina: hay que separar el afecto del criterio, y encontrar cómo la personalidad de una persona puede vivir dentro de un sistema visual sin romperlo.”',
+    chapters: [
+      ['01', 'Concepto · Tu propia luna', 'Joyas para acompañar momentos personales: cada pieza va con una fase distinta. Objetivo: presentar la colección y generar conversación con la comunidad. Público: mujeres que usan las joyas para expresar su personalidad. Tono: cercano, cálido y sencillo, en segunda persona. Formatos: 3 posts (1080 × 1350) y 3 historias (1080 × 1920).'],
+      ['02', 'Calendario del mes', 'Semana 1: Nueva colección / Encuesta abeja u ojos turcos. Semana 2: Carrusel 3 formas de llevar tu luna / Esto o aquello hexágono o corazón. Semana 3: Regalo para ti / Caja de preguntas.'],
+      ['03', 'Post 1 · Nueva colección', 'Copy: “Llegó una nueva luna. Anillos, cadenas y candongas con doble baño de oro 24K para acompañar cada una de tus fases. ¿Cuál quieres conocer primero?” Hashtags: #ABlueMoon #Joyería #AccesoriosMedellín. Objetivo: lanzamiento y reconocimiento.'],
+      ['04', 'Post 2 · 3 formas de llevar tu luna', 'Copy: “Sola para el día, en capas para salir o con esa pieza que nunca te quitas. ¿Cuál es la tuya? Guárdalo para tu próximo ‘no sé qué ponerme’.” Objetivo: guardados e inspiración.'],
+      ['05', 'Post 3 · Regalo para ti', 'Copy: “Terminaste algo, dijiste que no, volviste a empezar. Eso también se celebra. Cuéntanos qué estás celebrando.” Objetivo: comentarios y conexión.'],
+      ['06', 'Historias', 'Encuesta: ¿Cuál va contigo hoy? Abeja / Ojos turcos. Esto o aquello: Hexágono / Corazón. Caja de preguntas: “Si tu joya contara una historia, ¿cuál sería?”']
+    ],
     imgs: [
       ['ablue_1', 'Sistema visual, mockups y paleta', '16/10'],
-      ['ablue_2', 'Aplicación en redes sociales', '4/3']
+      ['ablue_2', 'Aplicación en redes sociales', '4/3'],
+      ['ablue_post1', 'Post 1 · Nueva colección', '4/5'],
+      ['ablue_post2', 'Post 2 · 3 formas de llevar tu luna', '4/5'],
+      ['ablue_post3', 'Post 3 · No esperes una ocasión', '4/5'],
+      ['ablue_historia1', 'Historia 1 · ¿Cuál va contigo hoy?', '9/16'],
+      ['ablue_historia2', 'Historia 2 · Esto o aquello', '9/16'],
+      ['ablue_historia3', 'Historia 3 · Caja de preguntas', '9/16']
     ]
   },
   aurorea: {
@@ -1383,7 +1397,7 @@ var CASES = {
         (c.palette ? ('<div class="palette-wrap"><div class="palette-title">Paleta de marca · clic para copiar HEX</div><div class="palette-row">' +
           c.palette.map(function(p){ return '<button type="button" class="swatch" data-hex="' + p[0] + '"><i style="background:' + p[0] + '"></i>' + p[1] + ' · ' + p[0] + '</button>'; }).join('') +
           '</div></div>') : '') +
-        (c.chapters ? ('<div class="palette-title">Los 6 capítulos</div><div class="chapter-tabs">' +
+        (c.chapters ? ('<div class="palette-title">Capítulos del proyecto</div><div class="chapter-tabs">' +
           c.chapters.map(function(ch, i){ return '<button type="button" class="chap-btn" data-ch="' + i + '" aria-selected="' + (i===0?'true':'false') + '">' + ch[0] + ' · ' + ch[1] + '</button>'; }).join('') +
           '</div><div class="chap-panel" id="chPanel"><h4>' + c.chapters[0][1] + '</h4><p>' + c.chapters[0][2] + '</p></div>') : '') +
         (c.quote ? '<div class="case-hand-note">' + c.quote + '</div>' : '') +
