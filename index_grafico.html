@@ -92,7 +92,6 @@ img{max-width:100%;display:block}
 .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:10px 18px;z-index:100}
 .skip:focus{left:0}
 
-/* Barra superior */
 header.topbar{
   position:fixed;top:12px;left:50%;transform:translateX(-50%);
   width:calc(100% - 24px);max-width:980px;z-index:50;
@@ -133,7 +132,6 @@ header.topbar{
 }
 .theme-btn:hover{transform:scale(1.08);background:var(--pink-bubble);color:#1C1917}
 
-/* Portada */
 .hero{position:relative;padding:104px 0 64px;border-bottom:1px solid var(--line);overflow:hidden}
 .hero-meta{
   display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
@@ -195,7 +193,6 @@ header.topbar{
 .pill-btn.alt{background:var(--pink-bubble);color:#1C1917}
 .pill-btn.alt:hover{background:var(--pink-deep);color:#1C1917}
 
-/* Secciones generales */
 section{padding:74px 0;border-bottom:1px solid var(--line);position:relative}
 .sec-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:24px}
 .sec-kicker{font-family:"Space Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:6px;display:block}
@@ -204,7 +201,6 @@ section{padding:74px 0;border-bottom:1px solid var(--line);position:relative}
 .sec-note{font-family:"Caveat",cursive;font-size:clamp(20px,2.2vw,26px);color:var(--ink-soft);max-width:34ch;text-align:right}
 .sub{color:var(--ink-soft);max-width:68ch;margin:0 0 28px;font-size:17px;font-weight:500}
 
-/* Sobre mí */
 .tour-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
 .tour-note{
   background:var(--card);border:1px solid var(--line);padding:28px 28px 24px;
@@ -238,7 +234,6 @@ section{padding:74px 0;border-bottom:1px solid var(--line);position:relative}
 .exp-ticket h4{font-family:"Instrument Serif",serif;font-size:23px;margin-bottom:6px}
 .exp-ticket p{font-size:14.5px;margin:0;color:var(--ink-soft)}
 
-/* Habilidades */
 .skills-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
 .skill-tape{background:var(--card);border:1px solid var(--line);padding:22px;box-shadow:var(--shadow-paper);position:relative}
 .skill-tape:nth-child(2){transform:rotate(1deg)}
@@ -250,7 +245,6 @@ section{padding:74px 0;border-bottom:1px solid var(--line);position:relative}
 .skill-tape h3{font-family:"Instrument Serif",serif;font-size:26px;margin-bottom:8px}
 .skill-tape p{font-size:15px;margin:0;color:var(--ink-soft)}
 
-/* Línea de tiempo */
 .timeline-scrubber{
   position:sticky;top:76px;z-index:30;
   background:color-mix(in srgb,var(--card) 94%,transparent);
@@ -388,7 +382,6 @@ section{padding:74px 0;border-bottom:1px solid var(--line);position:relative}
   box-shadow:0 4px 12px rgba(28,25,23,.06);
 }
 
-/* Modal caso de estudio */
 dialog.case-modal{border:0;padding:0;background:transparent;max-width:min(96vw,1020px);width:100%;max-height:94dvh;overflow:visible}
 dialog.case-modal::backdrop{background:rgba(14,10,12,.86);backdrop-filter:blur(6px)}
 .case-sheet{
@@ -479,7 +472,6 @@ dialog.case-modal::backdrop{background:rgba(14,10,12,.86);backdrop-filter:blur(6
 .case-nav button:hover:not(:disabled){background:var(--pink-bubble);color:#1C1917}
 .case-nav button:disabled{opacity:.35;cursor:not-allowed}
 
-/* Contacto */
 .wrap-section{background:var(--paper-2);padding:80px 0 90px}
 .wrap-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
 .wrap-title-block .wrap-big{font-family:"Instrument Serif",serif;font-size:clamp(52px,8.5vw,108px);line-height:.9;letter-spacing:-.02em}
@@ -521,7 +513,6 @@ footer{
 }
 footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 
-/* Lightbox */
 dialog#lb{border:0;padding:0;background:transparent;max-width:min(94vw,1100px);width:100%;overflow:visible}
 dialog#lb::backdrop{background:rgba(14,10,12,.92)}
 .lb{background:var(--paper);padding:18px;text-align:center;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5)}
@@ -529,7 +520,6 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
 .lb p{font-family:"Space Mono",monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;margin:14px 0 10px;color:var(--ink)}
 .lb button{padding:8px 22px;border-radius:999px;background:var(--ink);color:var(--paper);font-family:"Space Mono",monospace;font-size:11.5px;font-weight:700;text-transform:uppercase}
 
-/* Responsive */
 @media (max-width:860px){
   .hero{padding-top:112px}
   .hero-stage{grid-template-columns:1fr;min-height:auto;gap:18px}
@@ -612,7 +602,6 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
 
 <main id="main">
 
-<!-- PORTADA -->
 <section class="hero" aria-label="Portada">
   <div class="wrap">
     <div class="hero-meta">
@@ -664,7 +653,6 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
   </div>
 </section>
 
-<!-- SOBRE MÍ -->
 <section id="tour">
   <div class="wrap">
     <div class="sec-head">
@@ -723,7 +711,6 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
   </div>
 </section>
 
-<!-- HABILIDADES -->
 <section id="skills">
   <div class="wrap">
     <div class="sec-head">
@@ -754,7 +741,6 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
   </div>
 </section>
 
-<!-- LÍNEA DE TIEMPO INTERACTIVA -->
 <section id="timeline-section">
   <div class="wrap">
     <div class="sec-head">
@@ -785,7 +771,6 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
 
     <div class="timeline" id="timeline">
 
-      <!-- 2022 -->
       <div class="tl-item tl-left" data-case="ablue" data-year="2022">
         <div class="tl-card-wrap">
           <article class="tl-card">
@@ -814,7 +799,6 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
 
       <div class="tl-growth-note"><span>Del branding al papel, el 3D y el movimiento: aprender haciendo.</span></div>
 
-      <!-- 2023 · Aurorea -->
       <div class="tl-item tl-right" data-case="aurorea" data-year="2023">
         <div class="tl-card-wrap">
           <article class="tl-card">
@@ -841,7 +825,6 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
         </div>
       </div>
 
-      <!-- 2023 · Artemisa -->
       <div class="tl-item tl-left" data-case="artemisa" data-year="2023">
         <div class="tl-card-wrap">
           <article class="tl-card">
@@ -866,7 +849,6 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
         </div>
       </div>
 
-      <!-- 2023 · Juego en el parque -->
       <div class="tl-item tl-right" data-case="parque" data-year="2023">
         <div class="tl-card-wrap">
           <article class="tl-card">
@@ -891,7 +873,6 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
         </div>
       </div>
 
-      <!-- 2023 · Autos personalizados -->
       <div class="tl-item tl-left" data-case="autos" data-year="2023">
         <div class="tl-card-wrap">
           <article class="tl-card">
@@ -916,7 +897,6 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
         </div>
       </div>
 
-      <!-- 2023 · Cartas sobre máscaras -->
       <div class="tl-item tl-right" data-case="cartas" data-year="2023">
         <div class="tl-card-wrap">
           <article class="tl-card">
@@ -943,7 +923,6 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
 
       <div class="tl-growth-note"><span>Cuando el diseño dejó de ser piezas sueltas y empezó a construir un mundo.</span></div>
 
-      <!-- 2024 · Aphra -->
       <div class="tl-item tl-left" data-case="aphra" data-year="2024">
         <div class="tl-card-wrap">
           <article class="tl-card">
@@ -972,7 +951,6 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
 
       <div class="tl-growth-note"><span>Del universo imaginado al producto real: marcas que salen al mercado y plataformas que se usan.</span></div>
 
-      <!-- 2025-2026 · Miaushield -->
       <div class="tl-item tl-right" data-case="miaushield" data-year="2026">
         <div class="tl-card-wrap">
           <article class="tl-card">
@@ -999,7 +977,6 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
         </div>
       </div>
 
-      <!-- 2026 · Colombia x Italia -->
       <div class="tl-item tl-left" data-case="colitalia" data-year="2026">
         <div class="tl-card-wrap">
           <article class="tl-card">
@@ -1024,7 +1001,6 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
         </div>
       </div>
 
-      <!-- 2026 · Arcana -->
       <div class="tl-item tl-right" data-case="arcana" data-year="2026">
         <div class="tl-card-wrap">
           <article class="tl-card">
@@ -1053,7 +1029,6 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
   </div>
 </section>
 
-<!-- CONTACTO -->
 <section id="wrap" class="wrap-section">
   <div class="wrap">
     <div class="wrap-grid">
@@ -1135,7 +1110,7 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
   paint();
 })();
 
-/* Scrubber interactivo de la línea de tiempo */
+/* Scrubber */
 (function(){
   var btns = Array.prototype.slice.call(document.querySelectorAll('.scrub-btn'));
   var fill = document.getElementById('scrubberFill');
@@ -1200,7 +1175,7 @@ dialog#lb::backdrop{background:rgba(14,10,12,.92)}
   }
 })();
 
-/* Casos de estudio + navegación anterior/siguiente */
+/* Casos de estudio */
 var TIMELINE_ORDER = ['ablue','aurorea','artemisa','parque','autos','cartas','aphra','miaushield','colitalia','arcana'];
 
 var CASES = {
@@ -1369,11 +1344,12 @@ var CASES = {
   var content = document.getElementById('caseContent');
 
   function frameTag(key, cap, ar){
+    var src = (window.IMG_DATA && IMG_DATA[key]) ? IMG_DATA[key] : ('img_grafico/' + key);
     return '<figure>' +
       '<div class="case-frame" style="--ar:' + ar + '" data-cap="' + cap + '">' +
         '<div class="tape-top"></div>' +
         '<div class="work-fallback">' + cap + '</div>' +
-        '<img src="img_grafico/' + key + '" alt="' + cap + '" onerror="this.style.display=\'none\'">' +
+        '<img src="' + src + '" alt="' + cap + '" onerror="this.style.display=\'none\'">' +
       '</div>' +
       '<figcaption>' + cap + '</figcaption>' +
     '</figure>';
