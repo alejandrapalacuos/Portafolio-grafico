@@ -39,48 +39,29 @@ st.markdown("""
 CARPETAS_BUSQUEDA = ["img_grafico", "img", ".", "images"]
 
 MAPA_IMAGENES = {
-    # Retrato
     "retrato": "68c0c715-60b8-4ca0-8bb4-819789b368eb.jpeg",
-
-    # Colombia x Italia (2)
     "col_italia_1": "Diseño sin título - 1.png",
     "col_italia_2": "Diseño sin título - 2.png",
-
-    # Aphra (3)
     "aphra_1": "IMG_7016.jpeg",
     "aphra_2": "IMG_7017.jpeg",
     "aphra_3": "IMG_7018.jpeg",
-
-    # Aurorea (3)
     "aurorea_1": "IMG_7020.jpeg",
     "aurorea_2": "IMG_7022.jpeg",
     "aurorea_3": "IMG 7023.jpeg",
-
-    # A Blue Moon · base (2)
     "ablue_1": "IMG_7014.jpeg",
     "ablue_2": "IMG_7015.jpeg",
-
-    # A Blue Moon · propuesta de contenido (6)
     "ablue_historia1": "historia1.png",
     "ablue_historia2": "historia2.png",
     "ablue_historia3": "historia3.png",
     "ablue_post1": "post1.png",
     "ablue_post2": "post2.png",
     "ablue_post3": "post3.png",
-
-    # Ilustración y animación (3)
     "ilust_cartas": "IMG_7026.jpeg",
     "ilust_autos": "IMG_7027.jpeg",
     "ilust_parque": "IMG_7034.jpeg",
-
-    # Artemisa 3D (2)
     "artemisa_1": "IMG_7029.jpeg",
     "artemisa_2": "IMG_7032.jpeg",
-
-    # Miaushield (1)
     "miau_1": "IMG_7002.jpeg",
-
-    # Arcana (4)
     "arcana_1": "IMG_6990.jpeg",
     "arcana_2": "IMG_6991.jpeg",
     "arcana_3": "IMG_6992.jpeg",
@@ -88,7 +69,6 @@ MAPA_IMAGENES = {
 }
 
 def norm(texto):
-    """Minúsculas, sin tildes, sin espacios ni signos."""
     texto = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode("ascii")
     return re.sub(r"[^a-z0-9]+", "", texto.lower())
 
@@ -121,31 +101,25 @@ def resolver_archivo(nombre, clave, archivos):
         r = buscar_retrato(archivos)
         if r:
             return r
-
     if not nombre:
         return None
-
     objetivo = norm(nombre)
     objetivo_sin_ext = norm(os.path.splitext(nombre)[0])
-
     for ruta in archivos:
         base = os.path.basename(ruta)
         if norm(base) == objetivo or norm(os.path.splitext(base)[0]) == objetivo_sin_ext:
             return ruta
-
     if clave.startswith("col_italia"):
         numero = clave[-1]
         for ruta in archivos:
             base_norm = norm(os.path.splitext(os.path.basename(ruta))[0])
             if ("disenosintitulo" in base_norm or "sintitulo" in base_norm) and base_norm.endswith(numero):
                 return ruta
-
     for ruta in archivos:
         base_norm = norm(os.path.splitext(os.path.basename(ruta))[0])
         if objetivo_sin_ext and len(base_norm) > 3:
             if objetivo_sin_ext in base_norm or base_norm in objetivo_sin_ext:
                 return ruta
-
     return None
 
 def get_base64_image(image_path):
@@ -166,30 +140,34 @@ def procesar_html(archivo_html):
 
     archivos = listar_imagenes()
 
+    # 1) Reemplazar src estáticos del timeline/portada
     def reemplazar_imagen(match):
         clave = match.group(1)
         nombre_archivo = MAPA_IMAGENES.get(clave, "")
         ruta = resolver_archivo(nombre_archivo, clave, archivos)
         if ruta:
-            b64 = get_base64_image(ruta)
-            return f'src="{b64}"'
-        print(f"⚠️ No encontrada imagen para '{clave}' ({nombre_archivo})")
+            return f'src="{get_base64_image(ruta)}"'
+        print(f"⚠️ No encontrada imagen estática '{clave}' ({nombre_archivo})")
         return 'data-missing="true"'
 
     html_content = re.sub(r'src="img_grafico/([^"]+)"', reemplazar_imagen, html_content)
 
+    # 2) Construir IMG_DATA para el modal dinámico
     img_data = {}
     for clave, nombre in MAPA_IMAGENES.items():
         ruta = resolver_archivo(nombre, clave, archivos)
         if ruta:
             img_data[clave] = get_base64_image(ruta)
         else:
-            print(f"⚠️ No encontrada imagen (modal) para '{clave}' ({nombre})")
+            print(f"⚠️ No encontrada imagen (modal) '{clave}' ({nombre})")
 
-    html_content = html_content.replace(
-        "/*__IMG_DATA__*/",
-        "var IMG_DATA = " + json.dumps(img_data) + ";"
-    )
+    # 3) Inyectar IMG_DATA justo después de la primera etiqueta <script>
+    inyeccion = "<script>window.IMG_DATA = " + json.dumps(img_data) + ";"
+    if "<script>" in html_content:
+        html_content = html_content.replace("<script>", inyeccion, 1)
+    else:
+        print("⚠️ No se encontró <script> en el HTML")
+    print(f"✅ IMG_DATA inyectado con {len(img_data)} imágenes")
 
     return html_content
 
